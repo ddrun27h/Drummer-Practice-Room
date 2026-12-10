@@ -522,12 +522,12 @@ return {N,R,CARDS,cardSVG,hitsOf,out,store,drum,nowbar};
 window.PAGES={cards:function(){const __off=[];const __on=(e,f)=>{document.addEventListener(e,f);__off.push([e,f])};
 const {N,R,CARDS,cardSVG,hitsOf}=SH;
 const store=SH.store, saved=store.load().cards||{};
-// 卡關鎖定（切分音先行）：loop.from/to 為 1 起算的拍號，slow 為降速 70%
-let loop={on:false,from:1,to:4,slow:false};
-if(saved.loop&&typeof saved.loop==="object")loop={on:!!saved.loop.on,from:Math.max(1,saved.loop.from|0||1),to:Math.max(1,saved.loop.to|0||4),slow:!!saved.loop.slow};
-function loopState(){const n=clamp($("n").value);const f=Math.max(1,Math.min(n,loop.from|0||1)),t=Math.max(f,Math.min(n,loop.to|0||f));return{on:loop.on&&t>f-1,from:f,to:t,slow:loop.slow}}
+// 卡關鎖定（切分音先行）：lockSeg.from/to 為 1 起算的拍號，slow 為降速 70%
+let lockSeg={on:false,from:1,to:4,slow:false};
+if(saved.lockSeg&&typeof saved.lockSeg==="object")lockSeg={on:!!saved.lockSeg.on,from:Math.max(1,saved.lockSeg.from|0||1),to:Math.max(1,saved.lockSeg.to|0||4),slow:!!saved.lockSeg.slow};
+function loopState(){const n=clamp($("n").value);const f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>f-1,from:f,to:t,slow:lockSeg.slow}}
 function effBpm(){const b=Math.max(30,Math.min(180,+$("bpm").value||45));return loopState().slow?Math.max(30,Math.round(b*.7)):b}
-function saveCards(){store.save({cards:{n:clamp($("n").value),bpm:Math.max(30,Math.min(180,+$("bpm").value||45)),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,hideidx:$("hideidx").checked,loop:loopState()}})}
+function saveCards(){store.save({cards:{n:clamp($("n").value),bpm:Math.max(30,Math.min(180,+$("bpm").value||45)),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,hideidx:$("hideidx").checked,lockSeg:loopState()}})}
 function nowUpd(st){const lo=loopState();SH.nowbar(st-(lo.on?(lo.from-1)*4:0),lo.on?(lo.to-lo.from+1):clamp($("n").value))}
 
 function render(list,el,num){
@@ -630,11 +630,11 @@ if(saved.drm!=null)$("drm").checked=!!saved.drm;
 if(saved.shownum!=null)$("shownum").checked=!!saved.shownum;
 if(saved.hideidx!=null)$("hideidx").checked=!!saved.hideidx;
 ["bpm","dyn","met","drm","shownum","hideidx"].forEach(function(id){$(id).addEventListener("change",saveCards)});
-$("loopon").onchange=function(){loop.on=$("loopon").checked;$("loopbox").classList.toggle("on",loop.on);saveCards()};
-$("loopslow").onchange=function(){loop.slow=$("loopslow").checked;saveCards()};
-$("loopfrom").onchange=function(){loop.from=Math.max(1,$("loopfrom").value|0||1);saveCards()};
-$("loopto").onchange=function(){loop.to=Math.max(1,$("loopto").value|0||4);saveCards()};
-$("loopoff").onclick=function(){loop.on=false;$("loopon").checked=false;$("loopbox").classList.remove("on");saveCards()};
+$("loopon").onchange=function(){lockSeg.on=$("loopon").checked;$("loopbox").classList.toggle("on",lockSeg.on);saveCards()};
+$("loopslow").onchange=function(){lockSeg.slow=$("loopslow").checked;saveCards()};
+$("loopfrom").onchange=function(){lockSeg.from=Math.max(1,$("loopfrom").value|0||1);saveCards()};
+$("loopto").onchange=function(){lockSeg.to=Math.max(1,$("loopto").value|0||4);saveCards()};
+$("loopoff").onclick=function(){lockSeg.on=false;$("loopon").checked=false;$("loopbox").classList.remove("on");saveCards()};
 draw();
 
 return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}try{wl&&wl.release()}catch(e){}};
