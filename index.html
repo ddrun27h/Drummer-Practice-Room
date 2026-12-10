@@ -92,7 +92,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
   </div>
 </section>
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
-<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 16 拍</span><div class="prog"><i id="nowprog"></i></div></div>
 <div class="sheet" id="sheet" aria-live="polite"></div>
 <details>
   <summary>查看全部 15 種卡片</summary>
@@ -140,7 +139,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
 
 
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
-<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 16 拍</span><div class="prog"><i id="nowprog"></i></div></div>
 <div id="sheet" aria-live="polite"></div>
 <details>
   <summary>查看全部 16 種組合方式</summary>
@@ -179,7 +177,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
   <label class="chk"><input type="checkbox" id="show">顯示全部手法</label>
 </section>
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
-<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 16 拍</span><div class="prog"><i id="nowprog"></i></div></div>
 <div id="sheet" aria-live="polite"></div>
 <footer class="copy">© 2026 輝　版權所有 All rights reserved.</footer>
 </main></template>
@@ -219,7 +216,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
   </div>
 </section>
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
-<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 2 組</span><div class="prog"><i id="nowprog"></i></div></div>
 <div id="bars" aria-live="polite"></div>
 <footer class="copy">© 2026 輝　版權所有 All rights reserved.</footer>
 </main></template>
@@ -266,10 +262,6 @@ input[type=range]{flex:1 1 160px;min-width:140px;accent-color:var(--acc)}
 .loopbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;flex-basis:100%;border-top:1px dashed var(--bd);padding-top:10px}
 .loopbox input[type=number]{width:3.4em;font:inherit;text-align:center;padding:4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink)}
 .loopbox.on{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
-.nowbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--hit);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:700}
-.nowbar .beat{font-size:1.15rem;color:var(--hit);white-space:nowrap}
-.nowbar .prog{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
-.nowbar .prog i{display:block;height:100%;width:0%;background:var(--hit)}
 #sheet .card.cur{background:none;outline:3px solid var(--hit);outline-offset:-3px}
 .nt.on{fill:var(--acc);stroke:var(--acc)}
 button.play{border-color:var(--hit);color:var(--hit);font-weight:700}
@@ -316,10 +308,6 @@ select:focus-visible{outline:2px solid var(--hit);outline-offset:2px}
 </script>
 <script type="text/plain" id="c-groove">
 .bar{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);align-items:end;background:var(--paper);border:1px solid var(--bd);border-radius:8px;padding:6px 8px 4px 4px;margin-bottom:10px}
-.nowbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--hit);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:700}
-.nowbar .beat{font-size:1.15rem;color:var(--hit);white-space:nowrap}
-.nowbar .prog{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
-.nowbar .prog i{display:block;height:100%;width:0%;background:var(--hit)}
 .bar.cur{border-color:var(--hit);outline:3px solid var(--hit);outline-offset:-3px;background:none}
 .bt.cur{outline:3px solid var(--hit);outline-offset:-2px;background:none;border-radius:6px}
 .bar .idx{align-self:center;display:inline-block;box-sizing:border-box;width:1.6em;height:1.6em;line-height:1.6em;padding:0;margin:0 0 0 2px;border-radius:50%;text-align:center;font-size:.62rem}
@@ -416,10 +404,6 @@ input[type=range]{flex:1 1 150px;min-width:130px;accent-color:var(--acc)}
 #sheet .idx::after{content:"";position:absolute;inset:-8px -14px -8px -8px}
 .sheetbar{display:flex;justify-content:flex-end;margin:0 0 6px;font-size:.88rem}
 #sheet.hideidx .idx{visibility:hidden;pointer-events:none}
-.nowbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--hit);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:700}
-.nowbar .beat{font-size:1.15rem;color:var(--hit);white-space:nowrap}
-.nowbar .prog{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
-.nowbar .prog i{display:block;height:100%;width:0%;background:var(--hit)}
 #sheet .card.cur{background:none;outline:3px solid var(--hit);outline-offset:-3px}
 details{margin-top:28px}
 summary{cursor:pointer;font-weight:600;margin-bottom:12px}
@@ -535,9 +519,7 @@ function drum(a,t,kind,v){
     const s=a.createBufferSource(),ng=a.createGain();s.buffer=a._nb;ng.gain.setValueAtTime(.5,t);ng.gain.exponentialRampToValueAtTime(.001,t+.06);s.connect(ng);ng.connect(out(a));s.start(t);return}
   const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(out(a));o.start(t);o.stop(t+.2);
 }
-// 播放進度條＋拍號：共用，沿用各頁現有 mark() 呼叫，不另起計時器
-function nowbar(step,totalBeats){const b=document.getElementById("nowbeat"),p=document.getElementById("nowprog");if(!b||!p)return;const cur=Math.min(totalBeats,Math.floor(step/4)+1);b.textContent="第 "+cur+" 拍／共 "+totalBeats+" 拍";p.style.width=Math.max(0,Math.min(100,(step+1)/(totalBeats*4)*100))+"%"}
-return {N,R,CARDS,cardSVG,hitsOf,out,store,drum,nowbar};
+return {N,R,CARDS,cardSVG,hitsOf,out,store,drum};
 })();
 window.PAGES={cards:function(){const __off=[];const __on=(e,f)=>{document.addEventListener(e,f);__off.push([e,f])};
 const {N,R,CARDS,cardSVG,hitsOf}=SH;
@@ -548,7 +530,6 @@ if(saved.lockSeg&&typeof saved.lockSeg==="object")lockSeg={on:!!saved.lockSeg.on
 function loopState(){const n=clamp($("n").value);const f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>f-1,from:f,to:t,slow:lockSeg.slow}}
 function effBpm(){const b=Math.max(30,Math.min(180,+$("bpm").value||45));return loopState().slow?Math.max(30,Math.round(b*.7)):b}
 function saveCards(){store.save({cards:{n:clamp($("n").value),bpm:Math.max(30,Math.min(180,+$("bpm").value||45)),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,hideidx:$("hideidx").checked,lockSeg:loopState()}})}
-function nowUpd(st){const lo=loopState();SH.nowbar(st-(lo.on?(lo.from-1)*4:0),lo.on?(lo.to-lo.from+1):clamp($("n").value))}
 
 function render(list,el,num){
  el.innerHTML="";
@@ -584,7 +565,7 @@ function draw(){stop();const n=clamp(inp.value);
  const list=Array.from({length:n},()=>CARDS[Math.floor(Math.random()*CARDS.length)]);
  curList=list;render(list,$("sheet"));si.max=Math.max(n,1);si.disabled=!n;setStart(1);
  const lo=loopState();$("loopfrom").value=lo.from;$("loopto").value=lo.to;$("loopon").checked=lo.on;$("loopslow").checked=lo.slow;$("loopbox").classList.toggle("on",lo.on);
- nowUpd(0);saveCards()}
+ saveCards()}
 inp.oninput=()=>{if(inp.value!==""){const v=clamp(inp.value);rng.value=v;draw()}};
 inp.onchange=()=>{inp.value=rng.value=clamp(inp.value)};
 rng.oninput=()=>{inp.value=rng.value;draw()};
@@ -601,7 +582,7 @@ function sched(){const lo=loopState(),sd=60/effBpm()/4,total=curList.length*4,lo
   if($("drm").checked&&hitsOf(curList[ci]).includes(s))SH.drum(ac,nextT,"kick",.9);
   q.push([nextT,step]);nextT+=sd;step++;if(lo.on){if(step>=loEnd)step=loStart}else step%=total}}
 function mark(st){document.querySelectorAll("#sheet .cur,#sheet .nt.on").forEach(e=>e.classList.remove("cur","on"));
- const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");nowUpd(st);
+ const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");
  const n=c.querySelector(`.nt[data-s="${s}"]`);if(n)n.classList.add("on");
  if(s==0)c.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function loop(){const t=ac.currentTime;while(q.length&&q[0][0]<=t){const e=q.shift();if($("dyn").checked)mark(e[1])}raf=requestAnimationFrame(loop)}
@@ -671,7 +652,6 @@ let lockSegAccent={on:false,from:1,to:4,slow:false};
 if(saved.lockSegAccent&&typeof saved.lockSegAccent==="object")lockSegAccent={on:!!saved.lockSegAccent.on,from:Math.max(1,saved.lockSegAccent.from|0||1),to:Math.max(1,saved.lockSegAccent.to|0||4),slow:!!saved.lockSegAccent.slow};
 function lockStateAccent(){const n=cl($("m").value,1,32,16);const f=Math.max(1,Math.min(n,lockSegAccent.from|0||1)),t=Math.max(f,Math.min(n,lockSegAccent.to|0||f));return{on:lockSegAccent.on&&t>f-1,from:f,to:t,slow:lockSegAccent.slow}}
 function effBpmAccent(){const b=bc(bi.value);return lockStateAccent().slow?Math.max(10,Math.round(b*.7)):b}
-function nowUpd(i){const lo=lockStateAccent();SH.nowbar(i-(lo.on?(lo.from-1)*4:0),lo.on?(lo.to-lo.from+1):Math.max(1,acc.length/4))}
 const NAME={F:"Full",D:"Down",T:"Tap",U:"Up"};
 function strokeOf(A,i){const T=A.length,a=A[i],b=A[(i+2)%T];return a?(b?"F":"D"):(b?"U":"T")}
 function stroke(i){return strokeOf(acc,i)}
@@ -682,7 +662,7 @@ function gen(){stop();
     if(mode==="bar1")acc[k*4+Math.floor(Math.random()*4)]=1;
     else for(let t=0;t<4;t++)if(Math.random()<.35)acc[k*4+t]=1;
   }
-  render();saveAccent();nowUpd(0);
+  render();saveAccent();
   const lo=lockStateAccent();$("loopfrom").value=lo.from;$("loopto").value=lo.to;$("loopon").checked=lo.on;$("loopslow").checked=lo.slow;$("loopbox").classList.toggle("on",lo.on);
 }
 function beatG(A,b,bar,ids){
@@ -751,7 +731,7 @@ function sched(){
 }
 function mark(i){
   document.querySelectorAll(".on,.cur").forEach(e=>e.classList.remove("on","cur"));
-  const els=document.querySelectorAll(`[data-i="${i}"]`);els.forEach(e=>e.classList.add("on"));nowUpd(i);
+  const els=document.querySelectorAll(`[data-i="${i}"]`);els.forEach(e=>e.classList.add("on"));
   const cd=$("sheet").children[i>>2];if(cd){cd.classList.add("cur");if(i%4==0)cd.scrollIntoView({block:"nearest",behavior:"smooth"})}
 }
 function loop(){const t=ac.currentTime;while(q.length&&q[0][0]<=t){const e=q.shift();if($("dyn").checked)mark(e[1])}raf=requestAnimationFrame(loop)}
@@ -800,7 +780,6 @@ let lockSegCombo={on:false,from:1,to:4,slow:false};
 if(saved.lockSegCombo&&typeof saved.lockSegCombo==="object")lockSegCombo={on:!!saved.lockSegCombo.on,from:Math.max(1,saved.lockSegCombo.from|0||1),to:Math.max(1,saved.lockSegCombo.to|0||4),slow:!!saved.lockSegCombo.slow};
 function lockStateCombo(){const n=cl($("n").value,1,32,16);const f=Math.max(1,Math.min(n,lockSegCombo.from|0||1)),t=Math.max(f,Math.min(n,lockSegCombo.to|0||f));return{on:lockSegCombo.on&&t>f-1,from:f,to:t,slow:lockSegCombo.slow}}
 function effBpmCombo(){const b=bc(bi.value);return lockStateCombo().slow?Math.max(10,Math.round(b*.7)):b}
-function nowUpd(st){const lo=lockStateCombo();SH.nowbar(st-(lo.on?(lo.from-1)*4:0),lo.on?(lo.to-lo.from+1):Math.max(1,list.length))}
 // 手高度：打到的音＝重音為高；休止符沿用同一隻手下一個要打的音的高度（空揮時先準備好）
 function calcH(){const T=acc.length;H=Array(T).fill(0);
   for(let i=0;i<T;i++){let j=i,k=0;while(!hit[j]&&k<T){j=(j+2)%T;k++}H[i]=hit[j]&&acc[j]?1:0}}
@@ -812,7 +791,7 @@ function gen(){stop();
   list.forEach((c,b)=>{const h=hitsOf(c);h.forEach(s=>hit[b*4+s]=1);
     if(mode==="bar1")acc[b*4+h[Math.floor(Math.random()*h.length)]]=1;
     else h.forEach(s=>{if(Math.random()<.35)acc[b*4+s]=1})});
-  calcH();render();$("st").value=1;markStart();saveCombo();nowUpd(0);
+  calcH();render();$("st").value=1;markStart();saveCombo();
   const lo=lockStateCombo();$("loopfrom").value=lo.from;$("loopto").value=lo.to;$("loopon").checked=lo.on;$("loopslow").checked=lo.slow;$("loopbox").classList.toggle("on",lo.on);
 }
 function render(){
@@ -863,7 +842,7 @@ function sched(){
   }
 }
 function mark(st){document.querySelectorAll("#sheet .cur,#sheet .nt.on").forEach(e=>e.classList.remove("cur","on"));
-  const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");nowUpd(st);
+  const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");
   const n=c.querySelector(`.nt[data-s="${s}"]`);if(n)n.classList.add("on");
   if(s==0)c.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function loop(){const t=ac.currentTime;while(q.length&&q[0][0]<=t){const e=q.shift();if($("dyn").checked)mark(e[1])}raf=requestAnimationFrame(loop)}
@@ -916,7 +895,6 @@ let lockSegGroove={on:false,from:1,to:2,slow:false};
 if(saved.lockSegGroove&&typeof saved.lockSegGroove==="object")lockSegGroove={on:!!saved.lockSegGroove.on,from:Math.max(1,saved.lockSegGroove.from|0||1),to:Math.max(1,saved.lockSegGroove.to|0||2),slow:!!saved.lockSegGroove.slow};
 function lockStateGroove(){const n=cl($("n").value,1,8,2);const f=Math.max(1,Math.min(n,lockSegGroove.from|0||1)),t=Math.max(f,Math.min(n,lockSegGroove.to|0||f));return{on:lockSegGroove.on&&t>f-1,from:f,to:t,slow:lockSegGroove.slow}}
 function effBpmGroove(){const b=bc(bi.value);return lockStateGroove().slow?Math.max(10,Math.round(b*.7)):b}
-function nowUpd(i){const lo=lockStateGroove();SH.nowbar(i-(lo.on?(lo.from-1)*32:0),lo.on?(lo.to-lo.from+1)*8:Math.max(1,P[0].length/4))}
 // P[0]=Hi-hat、P[1]=Snare、P[2]=Kick；每小節 16 格（十六分音符）
 function gen(){stop();
   const nb=cl($("n").value,1,8,2)*2,d=+$("dens").value,hard=$("lvl").value==="B";
@@ -927,7 +905,7 @@ function gen(){stop();
     const pl=(bk||b%4==0)?pool.filter(c=>hitsOf(c)[0]===0):pool,hs=new Set(hitsOf(pl[Math.floor(Math.random()*pl.length)]));
     if(bk)P[1][o]=1
     hs.forEach(s=>{if(bk&&s==0)return;P[hard&&s>0&&Math.random()<.35?1:2][o+s]=1})}
-  $("st").value=1;render();saveGroove();nowUpd(0);
+  $("st").value=1;render();saveGroove();
   const lo=lockStateGroove();$("loopfrom").value=lo.from;$("loopto").value=lo.to;$("loopon").checked=lo.on;$("loopslow").checked=lo.slow;$("loopbox").classList.toggle("on",lo.on);
 }
 function render(){let h="";const nb=P[0].length/16;
@@ -970,7 +948,7 @@ function sched(){
     q.push([nextT,step]);nextT+=dur;step++;if(lo.on){if(step>=loEnd)step=loStart}else step%=L;
   }
 }
-function mark(i){clr();nowUpd(i);
+function mark(i){clr();
   const bt=$("bars").querySelector(`.bt[data-b="${i>>2}"]`);if(!bt)return;
   bt.classList.add("cur");bt.closest(".bar").classList.add("cur");
   const n=bt.querySelector(`.nt[data-s="${i&3}"]`);if(n)n.classList.add("on");
