@@ -83,8 +83,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
   <input id="st" type="hidden" value="1">
   <button class="play" id="play">▶ 播放</button>
   <label class="chk"><input type="checkbox" id="shownum">顯示所有拍數</label>
+  <div class="loopbox" id="loopbox">
+    <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
+    <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
+    <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
+    <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
+    <button id="loopoff" type="button">解除鎖定</button>
+  </div>
 </section>
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
+<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 16 拍</span><div class="prog"><i id="nowprog"></i></div></div>
 <div class="sheet" id="sheet" aria-live="polite"></div>
 <details>
   <summary>查看全部 15 種卡片</summary>
@@ -125,6 +133,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
 
 
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
+<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 16 拍</span><div class="prog"><i id="nowprog"></i></div></div>
 <div id="sheet" aria-live="polite"></div>
 <details>
   <summary>查看全部 16 種組合方式</summary>
@@ -156,6 +165,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
   <label class="chk"><input type="checkbox" id="show">顯示全部手法</label>
 </section>
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
+<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 16 拍</span><div class="prog"><i id="nowprog"></i></div></div>
 <div id="sheet" aria-live="polite"></div>
 <footer class="copy">© 2026 輝　版權所有 All rights reserved.</footer>
 </main></template>
@@ -188,6 +198,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","
   <button class="play" id="play">▶ 播放</button>
 </section>
 <div class="sheetbar"><label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label></div>
+<div class="nowbar"><span class="beat" id="nowbeat">第 1 拍／共 2 組</span><div class="prog"><i id="nowprog"></i></div></div>
 <div id="bars" aria-live="polite"></div>
 <footer class="copy">© 2026 輝　版權所有 All rights reserved.</footer>
 </main></template>
@@ -231,7 +242,16 @@ input[type=range]{flex:1 1 160px;min-width:140px;accent-color:var(--acc)}
 #all .card svg .num,#sheet.shownum .card svg .num,#sheet .card.on svg .num{display:inline}
 .chk{display:flex;align-items:center;gap:6px;cursor:pointer}
 #bpm{width:4.2em;font:inherit;text-align:center;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink)}
-#sheet .card.cur{background-color:color-mix(in srgb,var(--hit) 14%,transparent)}
+.loopbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;flex-basis:100%;border-top:1px dashed var(--bd);padding-top:10px}
+.loopbox input[type=number]{width:3.4em;font:inherit;text-align:center;padding:4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--ink)}
+.loopbox.on{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
+.nowbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--hit);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:700}
+.nowbar .beat{font-size:1.15rem;color:var(--hit);white-space:nowrap}
+.nowbar .prog{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
+.nowbar .prog i{display:block;height:100%;width:0%;background:var(--hit)}
+#sheet .card.cur{background:color-mix(in srgb,var(--hit) 45%,transparent);outline:3px solid var(--hit);outline-offset:-3px}
+#sheet .card.cur .nt.on{background:var(--hit);border-radius:4px}
+#sheet .card.cur .nt.on ellipse{fill:#fff}
 .nt.on{fill:var(--acc);stroke:var(--acc)}
 button.play{border-color:var(--hit);color:var(--hit);font-weight:700}
 .derive{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
@@ -277,7 +297,12 @@ select:focus-visible{outline:2px solid var(--hit);outline-offset:2px}
 </script>
 <script type="text/plain" id="c-groove">
 .bar{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1fr);align-items:end;background:var(--paper);border:1px solid var(--bd);border-radius:8px;padding:6px 8px 4px 4px;margin-bottom:10px}
-.bar.cur{border-color:var(--hit)}
+.nowbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--hit);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:700}
+.nowbar .beat{font-size:1.15rem;color:var(--hit);white-space:nowrap}
+.nowbar .prog{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
+.nowbar .prog i{display:block;height:100%;width:0%;background:var(--hit)}
+.bar.cur{border-color:var(--hit);outline:3px solid var(--hit);outline-offset:-3px;background:color-mix(in srgb,var(--hit) 45%,transparent)}
+.bt.cur{outline:3px solid var(--hit);outline-offset:-2px;background:color-mix(in srgb,var(--hit) 45%,transparent);border-radius:6px}
 .bar .idx{align-self:center;display:inline-block;box-sizing:border-box;width:1.6em;height:1.6em;line-height:1.6em;padding:0;margin:0 0 0 2px;border-radius:50%;text-align:center;font-size:.62rem}
 .bar.startc .idx{background:var(--acc);color:#fff;font-weight:700}
 .bm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-width:0}
@@ -372,7 +397,13 @@ input[type=range]{flex:1 1 150px;min-width:130px;accent-color:var(--acc)}
 #sheet .idx::after{content:"";position:absolute;inset:-8px -14px -8px -8px}
 .sheetbar{display:flex;justify-content:flex-end;margin:0 0 6px;font-size:.88rem}
 #sheet.hideidx .idx{visibility:hidden;pointer-events:none}
-#sheet .card.cur{background:color-mix(in srgb,var(--hit) 14%,transparent)}
+.nowbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--hit);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-weight:700}
+.nowbar .beat{font-size:1.15rem;color:var(--hit);white-space:nowrap}
+.nowbar .prog{flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
+.nowbar .prog i{display:block;height:100%;width:0%;background:var(--hit)}
+#sheet .card.cur{background:color-mix(in srgb,var(--hit) 45%,transparent);outline:3px solid var(--hit);outline-offset:-3px}
+#sheet .card.cur .nt.on{background:var(--hit)}
+#sheet .card.cur .nt.on .h{color:#fff}
 details{margin-top:28px}
 summary{cursor:pointer;font-weight:600;margin-bottom:12px}
 #all16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border:1px solid var(--bd);border-radius:8px;padding:8px 6px;column-gap:0;row-gap:4px}
@@ -468,10 +499,36 @@ function cardSVG(c,first,last,num,soft,nb,fit,ex){
 function hitsOf(c){let t=0;const h=[];c.e.forEach(([k,d])=>{if(k=="n")h.push(t);t+=d});return h}
 // 共用輸出：壓縮器＋增益＋限幅器，所有頁面走同一條，整體約提高 11 dB 又不爆音
 const out=a=>{if(!a._o){const c=a.createDynamicsCompressor();c.threshold.value=-10;c.knee.value=6;c.ratio.value=8;const m=a.createGain();m.gain.value=3.5;const l=a.createDynamicsCompressor();l.threshold.value=-3;l.knee.value=0;l.ratio.value=20;l.attack.value=.001;l.release.value=.08;c.connect(m);m.connect(l);l.connect(a.destination);a._o=c}return a._o};
-return {N,R,CARDS,cardSVG,hitsOf,out};
+// 持久化層 practice-room:v1：各頁設定與卡關鎖定共用；缺 key 用現有預設，壞資料不報錯
+const PRKEY="practice-room:v1";
+function prLoad(){try{const r=JSON.parse(localStorage.getItem(PRKEY)||"null");return r&&typeof r==="object"?r:{}}catch(e){return{}}}
+function prSave(p){try{const cur=prLoad();localStorage.setItem(PRKEY,JSON.stringify(Object.assign(cur,p)))}catch(e){}}
+const store={key:PRKEY,load:prLoad,save:prSave};
+// 鼓聲：不用取樣音源（授權與離線成本過高），改用合成參數讓三聲部聽得出區別
+// kick＝sine 150→45Hz，snare＝sawtooth 190→120Hz＋短噪聲，hat＝square 7000Hz 短促
+function drum(a,t,kind,v){
+  v=v==null?.8:v;
+  if(kind==="hat"){const o=a.createOscillator(),g=a.createGain();o.type="square";o.frequency.value=7000;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.035);o.connect(g);g.connect(out(a));o.start(t);o.stop(t+.05);return}
+  if(kind==="snare"){
+    const o=a.createOscillator(),g=a.createGain();o.type="sawtooth";o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(120,t+.08);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(g);g.connect(out(a));o.start(t);o.stop(t+.13);
+    if(!a._nb){const b=a.createBuffer(1,a.sampleRate*.06,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);a._nb=b}
+    const s=a.createBufferSource(),ng=a.createGain();s.buffer=a._nb;ng.gain.setValueAtTime(.5,t);ng.gain.exponentialRampToValueAtTime(.001,t+.06);s.connect(ng);ng.connect(out(a));s.start(t);return}
+  const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(out(a));o.start(t);o.stop(t+.2);
+}
+// 播放進度條＋拍號：共用，沿用各頁現有 mark() 呼叫，不另起計時器
+function nowbar(step,totalBeats){const b=document.getElementById("nowbeat"),p=document.getElementById("nowprog");if(!b||!p)return;const cur=Math.min(totalBeats,Math.floor(step/4)+1);b.textContent="第 "+cur+" 拍／共 "+totalBeats+" 拍";p.style.width=Math.max(0,Math.min(100,(step+1)/(totalBeats*4)*100))+"%"}
+return {N,R,CARDS,cardSVG,hitsOf,out,store,drum,nowbar};
 })();
 window.PAGES={cards:function(){const __off=[];const __on=(e,f)=>{document.addEventListener(e,f);__off.push([e,f])};
 const {N,R,CARDS,cardSVG,hitsOf}=SH;
+const store=SH.store, saved=store.load().cards||{};
+// 卡關鎖定（切分音先行）：lockSeg.from/to 為 1 起算的拍號，slow 為降速 70%
+let lockSeg={on:false,from:1,to:4,slow:false};
+if(saved.lockSeg&&typeof saved.lockSeg==="object")lockSeg={on:!!saved.lockSeg.on,from:Math.max(1,saved.lockSeg.from|0||1),to:Math.max(1,saved.lockSeg.to|0||4),slow:!!saved.lockSeg.slow};
+function loopState(){const n=clamp($("n").value);const f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>f-1,from:f,to:t,slow:lockSeg.slow}}
+function effBpm(){const b=Math.max(30,Math.min(180,+$("bpm").value||45));return loopState().slow?Math.max(30,Math.round(b*.7)):b}
+function saveCards(){store.save({cards:{n:clamp($("n").value),bpm:Math.max(30,Math.min(180,+$("bpm").value||45)),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,hideidx:$("hideidx").checked,lockSeg:loopState()}})}
+function nowUpd(st){const lo=loopState();SH.nowbar(st-(lo.on?(lo.from-1)*4:0),lo.on?(lo.to-lo.from+1):clamp($("n").value))}
 
 function render(list,el,num){
  el.innerHTML="";
@@ -506,7 +563,8 @@ function setN(v){v=clamp(v);inp.value=v;rng.value=v;draw()}
 function draw(){stop();const n=clamp(inp.value);
  const list=Array.from({length:n},()=>CARDS[Math.floor(Math.random()*CARDS.length)]);
  curList=list;render(list,$("sheet"));si.max=Math.max(n,1);si.disabled=!n;setStart(1);
-}
+ const lo=loopState();$("loopfrom").value=lo.from;$("loopto").value=lo.to;$("loopon").checked=lo.on;$("loopslow").checked=lo.slow;$("loopbox").classList.toggle("on",lo.on);
+ nowUpd(0);saveCards()}
 inp.oninput=()=>{if(inp.value!==""){const v=clamp(inp.value);rng.value=v;draw()}};
 inp.onchange=()=>{inp.value=rng.value=clamp(inp.value)};
 rng.oninput=()=>{inp.value=rng.value;draw()};
@@ -517,19 +575,19 @@ $("shownum").onchange=e=>$("sheet").classList.toggle("shownum",e.target.checked)
 $("hideidx").onchange=e=>$("sheet").classList.toggle("hideidx",e.target.checked);
 let ac=null,timer=0,raf=0,nextT=0,step=0,q=[],curList=[],playing=false,cts=[];
 function tone(t,f0,f1,v,len,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!=f0)o.frequency.exponentialRampToValueAtTime(f1,t+len*.7);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(SH.out(ac));o.start(t);o.stop(t+len+.02)}
-function sched(){const sd=60/Math.max(30,Math.min(180,+$("bpm").value||45))/4,total=curList.length*4;
+function sched(){const lo=loopState(),sd=60/effBpm()/4,total=curList.length*4,loStart=(lo.from-1)*4,loEnd=lo.to*4;
  while(nextT<ac.currentTime+.12){const ci=step>>2,s=step&3;
   if($("met").checked){const a=s==0,f=a?1000:700;tone(nextT,f,f,a?.35:.2,.04,"sine")}
-  if($("drm").checked&&hitsOf(curList[ci]).includes(s))tone(nextT,260,110,.9,.16,"triangle");
-  q.push([nextT,step]);nextT+=sd;step=(step+1)%total}}
+  if($("drm").checked&&hitsOf(curList[ci]).includes(s))SH.drum(ac,nextT,"kick",.9);
+  q.push([nextT,step]);nextT+=sd;step++;if(lo.on){if(step>=loEnd)step=loStart}else step%=total}}
 function mark(st){document.querySelectorAll("#sheet .cur,#sheet .nt.on").forEach(e=>e.classList.remove("cur","on"));
- const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");
+ const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");nowUpd(st);
  const n=c.querySelector(`.nt[data-s="${s}"]`);if(n)n.classList.add("on");
  if(s==0)c.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function loop(){const t=ac.currentTime;while(q.length&&q[0][0]<=t){const e=q.shift();if($("dyn").checked)mark(e[1])}raf=requestAnimationFrame(loop)}
-function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();step=curList.length?(sc(si.value)-1)*4:0;q=[];nextT=ac.currentTime+.1;if(!curList.length){playing=true;$("play").textContent="■ 停止";return}{const c=$("sheet").querySelectorAll(".card")[step>>2];if(c)c.scrollIntoView({block:"nearest",behavior:"smooth"})}if($("dyn").checked)countIn();
+function start(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const lo=loopState();step=curList.length?(lo.on?(lo.from-1)*4:(sc(si.value)-1)*4):0;q=[];nextT=ac.currentTime+.1;if(!curList.length){playing=true;$("play").textContent="■ 停止";return}{const c=$("sheet").querySelectorAll(".card")[step>>2];if(c)c.scrollIntoView({block:"nearest",behavior:"smooth"})}if($("dyn").checked)countIn();
  timer=setInterval(sched,25);raf=requestAnimationFrame(loop);playing=true;$("play").textContent="■ 停止"}
-function countIn(){const sd=60/Math.max(30,Math.min(180,+$("bpm").value||45))/4;const t0=nextT;nextT+=sd*4;
+function countIn(){const sd=60/effBpm()/4;const t0=nextT;nextT+=sd*4;
  for(let i=0;i<4;i++){const a=i==0,f=a?1000:700;tone(t0+i*sd,f,f,a?.35:.2,.04,"sine")}}
 function stop(){cts.forEach(clearTimeout);cts=[];if(window.speechSynthesis)speechSynthesis.cancel();clearInterval(timer);cancelAnimationFrame(raf);q=[];playing=false;$("play").textContent="▶ 播放";
  document.querySelectorAll("#sheet .cur,#sheet .nt.on").forEach(e=>e.classList.remove("cur","on"))}
@@ -563,6 +621,20 @@ CARDS.forEach(c=>{const st=derive(c),h=hitsOf(c).map(i=>i+1);
  const it=document.createElement("div");it.className="ditem";
  it.innerHTML=`<h3>${h.length==4?"1、2、3、4 全打":"打 "+h.join("、")}</h3><div class="drow">`+st.map(([e,l],i)=>`<figure><div class="card${i?"":" first"}">${i?`<span class="ar">→</span>`:""}${cardSVG({id:l,e},false,false)}</div><figcaption>${l}${i==st.length-1?"（最簡）":""}</figcaption></figure>`).join("")+`</div>`;
  $("derive").appendChild(it)});
+// 還原已儲存設定（缺 key 用現有預設）
+if(saved.n){inp.value=rng.value=clamp(saved.n)}
+if(saved.bpm){$("bpm").value=$("brng").value=Math.max(30,Math.min(180,saved.bpm|0||45))}
+if(saved.dyn!=null)$("dyn").checked=!!saved.dyn;
+if(saved.met!=null)$("met").checked=!!saved.met;
+if(saved.drm!=null)$("drm").checked=!!saved.drm;
+if(saved.shownum!=null)$("shownum").checked=!!saved.shownum;
+if(saved.hideidx!=null)$("hideidx").checked=!!saved.hideidx;
+["bpm","dyn","met","drm","shownum","hideidx"].forEach(function(id){$(id).addEventListener("change",saveCards)});
+$("loopon").onchange=function(){lockSeg.on=$("loopon").checked;$("loopbox").classList.toggle("on",lockSeg.on);saveCards()};
+$("loopslow").onchange=function(){lockSeg.slow=$("loopslow").checked;saveCards()};
+$("loopfrom").onchange=function(){lockSeg.from=Math.max(1,$("loopfrom").value|0||1);saveCards()};
+$("loopto").onchange=function(){lockSeg.to=Math.max(1,$("loopto").value|0||4);saveCards()};
+$("loopoff").onclick=function(){lockSeg.on=false;$("loopon").checked=false;$("loopbox").classList.remove("on");saveCards()};
 draw();
 
 return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}try{wl&&wl.release()}catch(e){}};
@@ -572,6 +644,9 @@ accent:function(){const __off=[];const __on=(e,f)=>{document.addEventListener(e,
 const $=id=>document.getElementById(id);
 const cl=(v,a,b,d)=>{v=parseInt(v,10);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
 let acc=[],ac=null,timer=0,raf=0,nextT=0,step=0,q=[],playing=false;
+const store=SH.store,saved=store.load().accent||{};
+function saveAccent(){store.save({accent:{m:cl($("m").value,1,32,16),mode:$("mode").value,bpm:cl($("bpm").value,10,180,60),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,show:$("show").checked,hideidx:$("hideidx").checked}})}
+function nowUpd(i){SH.nowbar(i,Math.max(1,acc.length/4))}
 const NAME={F:"Full",D:"Down",T:"Tap",U:"Up"};
 function strokeOf(A,i){const T=A.length,a=A[i],b=A[(i+2)%T];return a?(b?"F":"D"):(b?"U":"T")}
 function stroke(i){return strokeOf(acc,i)}
@@ -582,7 +657,7 @@ function gen(){stop();
     if(mode==="bar1")acc[k*4+Math.floor(Math.random()*4)]=1;
     else for(let t=0;t<4;t++)if(Math.random()<.35)acc[k*4+t]=1;
   }
-  render();
+  render();saveAccent();nowUpd(0);
 }
 function beatG(A,b,bar,ids){
   const YC=78,top=46,X=t=>12.5+t*25;
@@ -644,13 +719,13 @@ function sched(){
   const sd=60/bc(bi.value)/4,total=acc.length;
   while(nextT<ac.currentTime+.12){
     if($("met").checked){const a=step%4==0;tone(nextT,a?1000:700,a?1000:700,a?.35:.2,.04,"sine")}
-    if($("drm").checked)acc[step]?tone(nextT,260,110,.9,.16,"triangle"):tone(nextT,260,110,.25,.1,"triangle");
+    if($("drm").checked)acc[step]?SH.drum(ac,nextT,"kick",.9):SH.drum(ac,nextT,"hat");
     q.push([nextT,step]);nextT+=sd;step=(step+1)%total;
   }
 }
 function mark(i){
   document.querySelectorAll(".on,.cur").forEach(e=>e.classList.remove("on","cur"));
-  const els=document.querySelectorAll(`[data-i="${i}"]`);els.forEach(e=>e.classList.add("on"));
+  const els=document.querySelectorAll(`[data-i="${i}"]`);els.forEach(e=>e.classList.add("on"));nowUpd(i);
   const cd=$("sheet").children[i>>2];if(cd){cd.classList.add("cur");if(i%4==0)cd.scrollIntoView({block:"nearest",behavior:"smooth"})}
 }
 function loop(){const t=ac.currentTime;while(q.length&&q[0][0]<=t){const e=q.shift();if($("dyn").checked)mark(e[1])}raf=requestAnimationFrame(loop)}
@@ -669,6 +744,15 @@ let wl=null;
 async function keepAwake(){if(wl||!("wakeLock" in navigator)||document.visibilityState!=="visible")return;try{wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}catch(e){wl=null}}
 __on("visibilitychange",keepAwake);
 ["pointerdown","keydown"].forEach(ev=>__on(ev,keepAwake));
+if(saved.m){$("m").value=$("mr").value=cl(saved.m,1,32,16)}
+if(saved.mode)$("mode").value=saved.mode;
+if(saved.bpm){$("bpm").value=$("brng").value=cl(saved.bpm,10,180,60)}
+if(saved.dyn!=null)$("dyn").checked=!!saved.dyn;
+if(saved.met!=null)$("met").checked=!!saved.met;
+if(saved.drm!=null)$("drm").checked=!!saved.drm;
+if(saved.show!=null)$("show").checked=!!saved.show;
+if(saved.hideidx!=null)$("hideidx").checked=!!saved.hideidx;
+["bpm","dyn","met","drm","show","hideidx","mode"].forEach(function(id){$(id).addEventListener("change",saveAccent)});
 gen();renderAll16();
 
 return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}try{wl&&wl.release()}catch(e){}};
@@ -678,6 +762,9 @@ const {CARDS,cardSVG,hitsOf}=SH;
 const $=id=>document.getElementById(id);
 const cl=(v,a,b,d)=>{v=parseInt(v,10);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
 let ac=null,timer=0,raf=0,nextT=0,step=0,q=[],playing=false,list=[],acc=[],hit=[],H=[];
+const store=SH.store,saved=store.load().combo||{};
+function saveCombo(){store.save({combo:{n:cl($("n").value,1,32,16),mode:$("mode").value,bpm:cl($("bpm").value,10,180,60),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,show:$("show").checked,hideidx:$("hideidx").checked}})}
+function nowUpd(st){SH.nowbar(st,Math.max(1,list.length))}
 // 手高度：打到的音＝重音為高；休止符沿用同一隻手下一個要打的音的高度（空揮時先準備好）
 function calcH(){const T=acc.length;H=Array(T).fill(0);
   for(let i=0;i<T;i++){let j=i,k=0;while(!hit[j]&&k<T){j=(j+2)%T;k++}H[i]=hit[j]&&acc[j]?1:0}}
@@ -689,7 +776,7 @@ function gen(){stop();
   list.forEach((c,b)=>{const h=hitsOf(c);h.forEach(s=>hit[b*4+s]=1);
     if(mode==="bar1")acc[b*4+h[Math.floor(Math.random()*h.length)]]=1;
     else h.forEach(s=>{if(Math.random()<.35)acc[b*4+s]=1})});
-  calcH();render();$("st").value=1;markStart();
+  calcH();render();$("st").value=1;markStart();saveCombo();nowUpd(0);
 }
 function render(){
   const el=$("sheet");el.innerHTML="";
@@ -734,12 +821,12 @@ function sched(){
   const sd=60/bc(bi.value)/4,total=list.length*4;
   while(nextT<ac.currentTime+.12){
     if($("met").checked){const a=step%4==0;tone(nextT,a?1000:700,a?1000:700,a?.35:.2,.04,"sine")}
-    if($("drm").checked&&hit[step])acc[step]?tone(nextT,260,110,.9,.16,"triangle"):tone(nextT,260,110,.25,.1,"triangle");
+    if($("drm").checked&&hit[step])acc[step]?SH.drum(ac,nextT,"kick",.9):SH.drum(ac,nextT,"hat");
     q.push([nextT,step]);nextT+=sd;step=(step+1)%total;
   }
 }
 function mark(st){document.querySelectorAll("#sheet .cur,#sheet .nt.on").forEach(e=>e.classList.remove("cur","on"));
-  const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");
+  const ci=st>>2,s=st&3,c=$("sheet").querySelectorAll(".card")[ci];if(!c)return;c.classList.add("cur");nowUpd(st);
   const n=c.querySelector(`.nt[data-s="${s}"]`);if(n)n.classList.add("on");
   if(s==0)c.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function loop(){const t=ac.currentTime;while(q.length&&q[0][0]<=t){const e=q.shift();if($("dyn").checked)mark(e[1])}raf=requestAnimationFrame(loop)}
@@ -759,6 +846,16 @@ async function keepAwake(){if(wl||!("wakeLock" in navigator)||document.visibilit
 __on("visibilitychange",keepAwake);
 ["pointerdown","keydown"].forEach(ev=>__on(ev,keepAwake));
 keepAwake();
+if(saved.n){$("n").value=$("r").value=cl(saved.n,1,32,16)}
+if(saved.mode)$("mode").value=saved.mode;
+if(saved.bpm){$("bpm").value=$("brng").value=cl(saved.bpm,10,180,60)}
+if(saved.dyn!=null)$("dyn").checked=!!saved.dyn;
+if(saved.met!=null)$("met").checked=!!saved.met;
+if(saved.drm!=null)$("drm").checked=!!saved.drm;
+if(saved.shownum!=null)$("shownum").checked=!!saved.shownum;
+if(saved.show!=null)$("show").checked=!!saved.show;
+if(saved.hideidx!=null)$("hideidx").checked=!!saved.hideidx;
+["bpm","dyn","met","drm","shownum","show","hideidx","mode"].forEach(function(id){$(id).addEventListener("change",saveCombo)});
 gen();
 
 return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}try{wl&&wl.release()}catch(e){}};
@@ -770,6 +867,9 @@ const cl=(v,a,b,d)=>{v=parseInt(v,10);return isNaN(v)?d:Math.max(a,Math.min(b,v)
 const byKey={};CARDS.forEach(c=>byKey[hitsOf(c).join()]=c);
 const Y={1:74,2:90},IDS=["hh","sn","bd"];
 let ac=null,timer=0,raf=0,nextT=0,step=0,q=[],playing=false,P=[[],[],[]];
+const store=SH.store,saved=store.load().groove||{};
+function saveGroove(){store.save({groove:{n:cl($("n").value,1,8,2),lvl:$("lvl").value,dens:$("dens").value,bpm:cl($("bpm").value,10,180,60),dyn:$("dyn").checked,met:$("met").checked,hh:$("hh").checked,sn:$("sn").checked,bd:$("bd").checked,hideidx:$("hideidx").checked}})}
+function nowUpd(i){SH.nowbar(i,Math.max(1,P[0].length/4))}
 // P[0]=Hi-hat、P[1]=Snare、P[2]=Kick；每小節 16 格（十六分音符）
 function gen(){stop();
   const nb=cl($("n").value,1,8,2)*2,d=+$("dens").value,hard=$("lvl").value==="B";
@@ -780,7 +880,7 @@ function gen(){stop();
     const pl=(bk||b%4==0)?pool.filter(c=>hitsOf(c)[0]===0):pool,hs=new Set(hitsOf(pl[Math.floor(Math.random()*pl.length)]));
     if(bk)P[1][o]=1
     hs.forEach(s=>{if(bk&&s==0)return;P[hard&&s>0&&Math.random()<.35?1:2][o+s]=1})}
-  $("st").value=1;render();
+  $("st").value=1;render();saveGroove();nowUpd(0);
 }
 function render(){let h="";const nb=P[0].length/16;
   for(let k=0;k<nb;k+=2){
@@ -813,7 +913,7 @@ br.oninput=()=>{bi.value=br.value};
 $("bminus").onclick=()=>{bi.value=br.value=bc(bc(bi.value)-1)};
 $("bplus").onclick=()=>{bi.value=br.value=bc(bc(bi.value)+1)};
 function tone(t,f0,f1,v,len,type){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);if(f1!=f0)o.frequency.exponentialRampToValueAtTime(f1,t+len*.7);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(SH.out(ac));o.start(t);o.stop(t+len+.02)}
-const V=[(t,h)=>tone(t,7000,7000,h?.16:.07,.035,"square"),t=>tone(t,190,130,.8,.11,"sawtooth"),t=>tone(t,150,50,.9,.16,"sine")];
+const V=[(t,h)=>SH.drum(ac,t,"hat"),t=>SH.drum(ac,t,"snare"),t=>SH.drum(ac,t,"kick",.9)];
 function sched(){
   const dur=60/bc(bi.value)/4,L=P[0].length;
   while(nextT<ac.currentTime+.12){
@@ -822,7 +922,7 @@ function sched(){
     q.push([nextT,step]);nextT+=dur;step=(step+1)%L;
   }
 }
-function mark(i){clr();
+function mark(i){clr();nowUpd(i);
   const bt=$("bars").querySelector(`.bt[data-b="${i>>2}"]`);if(!bt)return;
   bt.classList.add("cur");bt.closest(".bar").classList.add("cur");
   const n=bt.querySelector(`.nt[data-s="${i&3}"]`);if(n)n.classList.add("on");
@@ -844,6 +944,17 @@ async function keepAwake(){if(wl||!("wakeLock" in navigator)||document.visibilit
 __on("visibilitychange",keepAwake);
 ["pointerdown","keydown"].forEach(ev=>__on(ev,keepAwake));
 keepAwake();
+if(saved.n){$("n").value=$("r").value=cl(saved.n,1,8,2)}
+if(saved.lvl)$("lvl").value=saved.lvl;
+if(saved.dens!=null)$("dens").value=saved.dens;
+if(saved.bpm){$("bpm").value=$("brng").value=cl(saved.bpm,10,180,60)}
+if(saved.dyn!=null)$("dyn").checked=!!saved.dyn;
+if(saved.met!=null)$("met").checked=!!saved.met;
+if(saved.hh!=null)$("hh").checked=!!saved.hh;
+if(saved.sn!=null)$("sn").checked=!!saved.sn;
+if(saved.bd!=null)$("bd").checked=!!saved.bd;
+if(saved.hideidx!=null)$("hideidx").checked=!!saved.hideidx;
+["bpm","dyn","met","hh","sn","bd","hideidx","lvl","dens"].forEach(function(id){$(id).addEventListener("change",saveGroove)});
 gen();
 
 return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}try{wl&&wl.release()}catch(e){}};
@@ -871,6 +982,8 @@ function route(){
  if(!hm)off=window.PAGES[k]();
 }
 window.addEventListener("hashchange",route);route();
+// Service worker：首次載入後快取整站，離線仍可打開與播放；失敗不影響正常使用
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
 </script>
 </body>
