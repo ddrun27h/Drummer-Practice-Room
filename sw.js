@@ -1,5 +1,5 @@
 // 鼓手練習室 service worker：頁面用網路優先（有新版立刻看到、斷網才用快取），圖示等靜態檔用快取優先；版號更新時清掉舊快取
-const CACHE = "practice-room-v2";
+const CACHE = "practice-room-v3";
 const ASSETS = [
   "./",
   "index.html",
