@@ -103,6 +103,28 @@ button.pick-on{background:var(--hit);border-color:var(--hit);color:#fff;font-wei
 .panel details.p-more[open] summary::before{transform:rotate(90deg)}
 .panel details.p-more .more-grid{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:4px 0 6px}
 @media (min-width:1024px){.panel details.p-more summary{min-height:40px}}
+.panel .p-row{flex:1 1 100%}
+.p-mix{gap:6px 8px}
+.p-mix .loopbox{flex:0 1 auto;border-top:0;padding-top:0;margin-top:0}
+.p-mix .loopbox.on{padding:4px 8px}
+.p-mix .loopbox.on,.p-mix .loopbox:has(#loopbody:not([hidden])){flex:1 1 100%}
+.panel .p-mix details.p-more{flex:0 1 auto;border-top:0;padding-top:0;margin-top:0}
+.panel .p-mix details.p-more[open]{flex:1 1 100%;border-top:1px dashed var(--bd);padding-top:4px}
+.panel details.p-more summary::before{flex:none}
+.p-sum{font-weight:400;color:var(--sub);font-size:.84rem}
+.p-sum:not(:empty)::before{content:"・"}
+@media (max-width:639px){
+  .lbl-more{display:none}
+  #r,#mr,#brng{display:none}
+  .panel #play{display:none}
+  .panel,.p-row,.p-mix{column-gap:8px}
+  .panel{row-gap:6px}
+}
+@media (max-width:359px){
+  main.practice-main{padding-left:12px;padding-right:12px}
+  .panel{padding-left:10px;padding-right:10px}
+  .panel #go{display:none}
+}
 
 /* Sheet toolbar */
 .sheetbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 8px;font-size:.88rem}
@@ -270,72 +292,65 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 <div><p class="lead"><b>藍色數字</b>代表要打，<i>粉色數字</i>代表不打。</p></div>
 </header>
 <section class="panel" aria-label="抽卡設定">
-  <div class="p-row">
-    <label for="n" id="n-lbl">拍數（4 拍＝1 小節）</label>
+  <div class="p-row p-len">
+    <label for="n" id="n-lbl">拍數<span class="lbl-more">（4 拍＝1 小節）</span></label>
     <div class="num"><button class="step" id="minus" aria-label="減少一拍">−</button><input id="n" type="number" min="1" max="32" value="16" inputmode="numeric"><button class="step" id="plus" aria-label="增加一拍">＋</button></div>
     <input id="r" type="range" min="1" max="32" value="16" aria-label="拍數">
-    
-  <div class="seg" id="diffseg" role="group" aria-label="難度篩選">
-    <button type="button" data-diff="all" aria-pressed="true">全部</button>
-    <button type="button" data-diff="basic" aria-pressed="false">初級</button>
-    <button type="button" data-diff="inter" aria-pressed="false">中級</button>
-  </div>
+    <div class="seg" id="diffseg" role="group" aria-label="難度篩選">
+      <button type="button" data-diff="all" aria-pressed="true">全部</button>
+      <button type="button" data-diff="basic" aria-pressed="false">初級</button>
+      <button type="button" data-diff="inter" aria-pressed="false">中級</button>
+    </div>
     <button class="go" id="go">抽卡</button>
   </div>
-  <div class="p-row">
+  <div class="p-row p-speed">
     <label for="bpm">速度</label>
     <div class="num"><button class="step" id="bminus" aria-label="減慢">−</button><input id="bpm" type="number" min="30" max="180" value="45" inputmode="numeric"><button class="step" id="bplus" aria-label="加快">＋</button></div>
     <button type="button" class="tap" id="tap">打拍</button>
     <span class="badge info" id="rampcur" hidden></span>
     <input id="brng" type="range" min="30" max="180" value="45" aria-label="速度">
   </div>
-  <div class="p-row">
+  <div class="p-row p-mix">
     <label class="chk"><input type="checkbox" id="dyn" checked>動態</label>
     <label class="chk"><input type="checkbox" id="met" checked>節拍器</label>
     <label class="chk"><input type="checkbox" id="drm" checked>鼓聲</label>
-    <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
-    <label class="chk"><input type="checkbox" id="shownum">顯示所有拍數</label>
     <input id="st" type="hidden" value="1">
     <button class="play" id="play">▶ 播放</button>
+    <div class="loopbox" id="loopbox">
+      <div class="loop-head">
+        <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
+        <span class="badge info" id="loopsum" hidden></span>
+      </div>
+      <div class="loop-body" id="loopbody" hidden>
+        <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
+        <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
+        <button type="button" id="looppick">點選範圍</button>
+        <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
+        <span class="badge" id="effbpm" hidden></span>
+        <button id="loopoff" type="button">解除鎖定</button>
+      </div>
+    </div>
+    <details class="p-more snd-more">
+      <summary><span>聲音與顯示</span></summary>
+      <div class="more-grid">
+        <label class="chk"><input type="checkbox" id="shownum">顯示所有拍數</label>
+        <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
+      </div>
+    </details>
+    <details class="p-more set-more">
+      <summary><span>設定<span class="p-sum" id="setsum"></span></span></summary>
+      <div class="more-grid">
+        <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
+        <span class="field"><label for="metsub">細分</label><select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select></span>
+        <span class="field"><label for="metgap">空拍</label><select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select></span>
+        <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
+        <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
+        <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
+        <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
+        <span class="field"><label for="meter">拍號</label><select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select></span>
+      </div>
+    </details>
   </div>
-  
-  <div class="loopbox" id="loopbox">
-    <div class="loop-head">
-      <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
-      <span class="badge info" id="loopsum" hidden></span>
-    </div>
-    <div class="loop-body" id="loopbody" hidden>
-      <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
-      <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
-      <button type="button" id="looppick">點選範圍</button>
-      <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
-      <span class="badge" id="effbpm" hidden></span>
-      <button id="loopoff" type="button">解除鎖定</button>
-    </div>
-  </div>
-  
-  <details class="p-more met-more">
-    <summary>節拍器設定</summary>
-    <div class="more-grid">
-      <label for="metsub">細分</label>
-      <select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select>
-      <label for="metgap">空拍</label>
-      <select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select>
-      <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
-      <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
-      <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
-      <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
-    </div>
-  </details>
-  
-  <details class="p-more extra-more">
-    <summary>更多設定</summary>
-    <div class="more-grid">
-      <label for="meter">拍號</label>
-      <select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select>
-      
-    </div>
-  </details>
 </section>
 
 <div class="sheetbar">
@@ -343,10 +358,6 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
     <button type="button" id="undo" disabled>上一張</button>
     <button type="button" id="favbtn">收藏</button>
     <button type="button" id="sharebtn">分享</button>
-  </div>
-  <div class="sheetbar-r">
-    
-    <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
   </div>
 </div>
 <div class="sheet-grid" id="sheet" aria-live="polite"></div>
@@ -379,68 +390,64 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 <div><p class="lead"><span class="F"><b>F</b> Full 高→高</span>　<span class="D"><b>D</b> Down 高→低</span>　<span class="U"><b>U</b> Up 低→高</span>　Tap 不標</p></div>
 </header>
 <section class="panel" aria-label="設定">
-  <div class="p-row">
-    <label for="m" id="m-lbl">拍數（4 拍＝1 小節）</label>
+  <div class="p-row p-len">
+    <label for="m" id="m-lbl">拍數<span class="lbl-more">（4 拍＝1 小節）</span></label>
     <div class="num"><button class="step" id="mm" aria-label="減少一拍">−</button><input id="m" type="number" min="1" max="32" value="16" inputmode="numeric"><button class="step" id="mp" aria-label="增加一拍">＋</button></div>
     <input id="mr" type="range" min="1" max="32" value="16" aria-label="拍數">
-    <span class="field"><label for="mode">重音</label><select id="mode"><option value="bar1">每拍 1 個</option><option value="rand">隨機分布</option></select></span>
-    <span class="field"><label for="stick">手法</label><select id="stick"><option value="alt">左右交替</option><option value="R">右手</option><option value="L">左手</option><option value="double">雙跳</option><option value="paradiddle">複合跳</option></select></span>
+    <span class="field" id="f-mode"><label for="mode">重音</label><select id="mode"><option value="bar1">每拍 1 個</option><option value="rand">隨機分布</option></select></span>
+    <span class="field" id="f-stick"><label for="stick">手法</label><select id="stick"><option value="alt">左右交替</option><option value="R">右手</option><option value="L">左手</option><option value="double">雙跳</option><option value="paradiddle">複合跳</option></select></span>
     <button class="go" id="go">抽卡</button>
   </div>
-  <div class="p-row">
+  <div class="p-row p-speed">
     <label for="bpm">速度</label>
     <div class="num"><button class="step" id="bm" aria-label="減慢">−</button><input id="bpm" type="number" min="10" max="180" value="60" inputmode="numeric"><button class="step" id="bp" aria-label="加快">＋</button></div>
     <button type="button" class="tap" id="tap">打拍</button>
     <span class="badge info" id="rampcur" hidden></span>
     <input id="brng" type="range" min="10" max="180" value="60" aria-label="速度">
   </div>
-  <div class="p-row">
+  <div class="p-row p-mix">
     <label class="chk"><input type="checkbox" id="dyn" checked>動態</label>
     <label class="chk"><input type="checkbox" id="met" checked>節拍器</label>
     <label class="chk"><input type="checkbox" id="drm" checked>鼓聲</label>
-    <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
-    <label class="chk"><input type="checkbox" id="show">顯示全部手法</label>
     <input id="st" type="hidden" value="1">
     <button class="play" id="play">▶ 播放</button>
+    <div class="loopbox" id="loopbox">
+      <div class="loop-head">
+        <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
+        <span class="badge info" id="loopsum" hidden></span>
+      </div>
+      <div class="loop-body" id="loopbody" hidden>
+        <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
+        <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
+        <button type="button" id="looppick">點選範圍</button>
+        <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
+        <span class="badge" id="effbpm" hidden></span>
+        <button id="loopoff" type="button">解除鎖定</button>
+      </div>
+    </div>
+    <details class="p-more snd-more">
+      <summary><span>聲音與顯示</span></summary>
+      <div class="more-grid">
+        <label class="chk"><input type="checkbox" id="show">顯示全部手法</label>
+        <label class="chk"><input type="checkbox" id="showrl" checked>顯示左右手</label>
+        <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
+      </div>
+    </details>
+    <details class="p-more set-more">
+      <summary><span>設定<span class="p-sum" id="setsum"></span></span></summary>
+      <div class="more-grid">
+        <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
+        <span class="field"><label for="metsub">細分</label><select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select></span>
+        <span class="field"><label for="metgap">空拍</label><select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select></span>
+        <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
+        <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
+        <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
+        <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
+        <span class="field"><label for="meter">拍號</label><select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select></span>
+        <span class="field"><label for="feel">節奏感覺</label><select id="feel"><option value="straight">直線</option><option value="triplet">三連音</option><option value="swing">搖擺</option></select></span>
+      </div>
+    </details>
   </div>
-  
-  <div class="loopbox" id="loopbox">
-    <div class="loop-head">
-      <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
-      <span class="badge info" id="loopsum" hidden></span>
-    </div>
-    <div class="loop-body" id="loopbody" hidden>
-      <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
-      <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
-      <button type="button" id="looppick">點選範圍</button>
-      <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
-      <span class="badge" id="effbpm" hidden></span>
-      <button id="loopoff" type="button">解除鎖定</button>
-    </div>
-  </div>
-  
-  <details class="p-more met-more">
-    <summary>節拍器設定</summary>
-    <div class="more-grid">
-      <label for="metsub">細分</label>
-      <select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select>
-      <label for="metgap">空拍</label>
-      <select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select>
-      <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
-      <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
-      <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
-      <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
-    </div>
-  </details>
-  
-  <details class="p-more extra-more">
-    <summary>更多設定</summary>
-    <div class="more-grid">
-      <label for="meter">拍號</label>
-      <select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select>
-      <label for="feel">節奏感覺</label><select id="feel"><option value="straight">直線</option><option value="triplet">三連音</option><option value="swing">搖擺</option></select>
-    </div>
-  </details>
 </section>
 
 <div class="sheetbar">
@@ -448,10 +455,6 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
     <button type="button" id="undo" disabled>上一張</button>
     <button type="button" id="favbtn">收藏</button>
     <button type="button" id="sharebtn">分享</button>
-  </div>
-  <div class="sheetbar-r">
-    <label class="chk"><input type="checkbox" id="showrl" checked>顯示左右手</label>
-    <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
   </div>
 </div>
 <div class="sheet-grid" id="sheet" aria-live="polite"></div>
@@ -480,75 +483,69 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 <div><p class="lead"><span class="F"><b>F</b> Full 高→高</span>　<span class="D"><b>D</b> Down 高→低</span>　<span class="U"><b>U</b> Up 低→高</span>　Tap 不標　｜　<b>藍色</b>要打、<i>粉色</i>不打</p></div>
 </header>
 <section class="panel" aria-label="設定">
-  <div class="p-row">
-    <label for="n" id="n-lbl">拍數（4 拍＝1 小節）</label>
+  <div class="p-row p-len">
+    <label for="n" id="n-lbl">拍數<span class="lbl-more">（4 拍＝1 小節）</span></label>
     <div class="num"><button class="step" id="minus" aria-label="減少一拍">−</button><input id="n" type="number" min="1" max="32" value="16" inputmode="numeric"><button class="step" id="plus" aria-label="增加一拍">＋</button></div>
     <input id="r" type="range" min="1" max="32" value="16" aria-label="拍數">
-    
-  <div class="seg" id="diffseg" role="group" aria-label="難度篩選">
-    <button type="button" data-diff="all" aria-pressed="true">全部</button>
-    <button type="button" data-diff="basic" aria-pressed="false">初級</button>
-    <button type="button" data-diff="inter" aria-pressed="false">中級</button>
-  </div>
-    <span class="field"><label for="mode">重音</label><select id="mode"><option value="bar1">每拍 1 個</option><option value="rand">隨機分布</option></select></span>
-    <span class="field"><label for="stick">手法</label><select id="stick"><option value="alt">左右交替</option><option value="R">右手</option><option value="L">左手</option><option value="double">雙跳</option><option value="paradiddle">複合跳</option></select></span>
+    <div class="seg" id="diffseg" role="group" aria-label="難度篩選">
+      <button type="button" data-diff="all" aria-pressed="true">全部</button>
+      <button type="button" data-diff="basic" aria-pressed="false">初級</button>
+      <button type="button" data-diff="inter" aria-pressed="false">中級</button>
+    </div>
+    <span class="field" id="f-mode"><label for="mode">重音</label><select id="mode"><option value="bar1">每拍 1 個</option><option value="rand">隨機分布</option></select></span>
+    <span class="field" id="f-stick"><label for="stick">手法</label><select id="stick"><option value="alt">左右交替</option><option value="R">右手</option><option value="L">左手</option><option value="double">雙跳</option><option value="paradiddle">複合跳</option></select></span>
     <button class="go" id="go">抽卡</button>
   </div>
-  <div class="p-row">
+  <div class="p-row p-speed">
     <label for="bpm">速度</label>
     <div class="num"><button class="step" id="bminus" aria-label="減慢">−</button><input id="bpm" type="number" min="10" max="180" value="60" inputmode="numeric"><button class="step" id="bplus" aria-label="加快">＋</button></div>
     <button type="button" class="tap" id="tap">打拍</button>
     <span class="badge info" id="rampcur" hidden></span>
     <input id="brng" type="range" min="10" max="180" value="60" aria-label="速度">
   </div>
-  <div class="p-row">
+  <div class="p-row p-mix">
     <label class="chk"><input type="checkbox" id="dyn" checked>動態</label>
     <label class="chk"><input type="checkbox" id="met" checked>節拍器</label>
     <label class="chk"><input type="checkbox" id="drm" checked>鼓聲</label>
-    <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
-    <label class="chk"><input type="checkbox" id="shownum">顯示所有拍數</label>
-    <label class="chk"><input type="checkbox" id="show">顯示全部手法</label>
     <input id="st" type="hidden" value="1">
     <button class="play" id="play">▶ 播放</button>
+    <div class="loopbox" id="loopbox">
+      <div class="loop-head">
+        <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
+        <span class="badge info" id="loopsum" hidden></span>
+      </div>
+      <div class="loop-body" id="loopbody" hidden>
+        <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
+        <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
+        <button type="button" id="looppick">點選範圍</button>
+        <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
+        <span class="badge" id="effbpm" hidden></span>
+        <button id="loopoff" type="button">解除鎖定</button>
+      </div>
+    </div>
+    <details class="p-more snd-more">
+      <summary><span>聲音與顯示</span></summary>
+      <div class="more-grid">
+        <label class="chk"><input type="checkbox" id="shownum">顯示所有拍數</label>
+        <label class="chk"><input type="checkbox" id="show">顯示全部手法</label>
+        <label class="chk"><input type="checkbox" id="showrl" checked>顯示左右手</label>
+        <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
+      </div>
+    </details>
+    <details class="p-more set-more">
+      <summary><span>設定<span class="p-sum" id="setsum"></span></span></summary>
+      <div class="more-grid">
+        <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
+        <span class="field"><label for="metsub">細分</label><select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select></span>
+        <span class="field"><label for="metgap">空拍</label><select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select></span>
+        <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
+        <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
+        <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
+        <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
+        <span class="field"><label for="meter">拍號</label><select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select></span>
+      </div>
+    </details>
   </div>
-  
-  <div class="loopbox" id="loopbox">
-    <div class="loop-head">
-      <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
-      <span class="badge info" id="loopsum" hidden></span>
-    </div>
-    <div class="loop-body" id="loopbody" hidden>
-      <label>從第 <input id="loopfrom" type="number" min="1" max="32" value="1" inputmode="numeric"> 拍</label>
-      <label>到第 <input id="loopto" type="number" min="1" max="32" value="4" inputmode="numeric"> 拍</label>
-      <button type="button" id="looppick">點選範圍</button>
-      <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
-      <span class="badge" id="effbpm" hidden></span>
-      <button id="loopoff" type="button">解除鎖定</button>
-    </div>
-  </div>
-  
-  <details class="p-more met-more">
-    <summary>節拍器設定</summary>
-    <div class="more-grid">
-      <label for="metsub">細分</label>
-      <select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select>
-      <label for="metgap">空拍</label>
-      <select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select>
-      <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
-      <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
-      <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
-      <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
-    </div>
-  </details>
-  
-  <details class="p-more extra-more">
-    <summary>更多設定</summary>
-    <div class="more-grid">
-      <label for="meter">拍號</label>
-      <select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select>
-      
-    </div>
-  </details>
 </section>
 
 <div class="sheetbar">
@@ -556,10 +553,6 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
     <button type="button" id="undo" disabled>上一張</button>
     <button type="button" id="favbtn">收藏</button>
     <button type="button" id="sharebtn">分享</button>
-  </div>
-  <div class="sheetbar-r">
-    <label class="chk"><input type="checkbox" id="showrl" checked>顯示左右手</label>
-    <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
   </div>
 </div>
 <div class="sheet-grid" id="sheet" aria-live="polite"></div>
@@ -584,69 +577,63 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 <div><p class="lead" id="g-lead">Hi-hat打八分音符重、輕、重、輕。</p></div>
 </header>
 <section class="panel" aria-label="設定">
-  <div class="p-row">
+  <div class="p-row p-len">
     <label for="n">組合數</label>
     <div class="num"><button class="step" id="minus" aria-label="減少一組">−</button><input id="n" type="number" min="1" max="8" value="2" inputmode="numeric"><button class="step" id="plus" aria-label="增加一組">＋</button></div>
     <input id="r" type="range" min="1" max="8" value="2" aria-label="組合數">
-    <span class="field"><label for="lvl">難度</label><select id="lvl"><option value="A">易</option><option value="B">難</option></select></span>
-    <span class="field"><label for="dens">每拍音數</label><select id="dens" title="每一拍裡 Snare＋Kick 的音符數（不含 Hi-hat）"><option value="0">不限</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></span>
+    <span class="field" id="f-lvl"><label for="lvl">難度</label><select id="lvl"><option value="A">易</option><option value="B">難</option></select></span>
+    <span class="field" id="f-dens"><label for="dens">每拍音數</label><select id="dens" title="每一拍裡 Snare＋Kick 的音符數（不含 Hi-hat）"><option value="0">不限</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></span>
     <button class="go" id="go">抽卡</button>
   </div>
-  <div class="p-row">
+  <div class="p-row p-speed">
     <label for="bpm">速度</label>
     <div class="num"><button class="step" id="bminus" aria-label="減慢">−</button><input id="bpm" type="number" min="10" max="180" value="60" inputmode="numeric"><button class="step" id="bplus" aria-label="加快">＋</button></div>
     <button type="button" class="tap" id="tap">打拍</button>
     <span class="badge info" id="rampcur" hidden></span>
     <input id="brng" type="range" min="10" max="180" value="60" aria-label="速度">
   </div>
-  <div class="p-row">
+  <div class="p-row p-mix">
     <label class="chk"><input type="checkbox" id="dyn" checked>動態</label>
     <label class="chk"><input type="checkbox" id="met" checked>節拍器</label>
     <label class="chk"><input type="checkbox" id="hh" checked>Hi-hat</label>
     <label class="chk"><input type="checkbox" id="sn" checked>Snare</label>
     <label class="chk"><input type="checkbox" id="bd" checked>Kick</label>
-    <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
     <input id="st" type="hidden" value="1">
     <button class="play" id="play">▶ 播放</button>
+    <div class="loopbox" id="loopbox">
+      <div class="loop-head">
+        <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
+        <span class="badge info" id="loopsum" hidden></span>
+      </div>
+      <div class="loop-body" id="loopbody" hidden>
+        <label>從第 <input id="loopfrom" type="number" min="1" max="8" value="1" inputmode="numeric"> 組</label>
+        <label>到第 <input id="loopto" type="number" min="1" max="8" value="2" inputmode="numeric"> 組</label>
+        <button type="button" id="looppick">點選範圍</button>
+        <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
+        <span class="badge" id="effbpm" hidden></span>
+        <button id="loopoff" type="button">解除鎖定</button>
+      </div>
+    </div>
+    <details class="p-more snd-more">
+      <summary><span>聲音與顯示</span></summary>
+      <div class="more-grid">
+        <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
+      </div>
+    </details>
+    <details class="p-more set-more">
+      <summary><span>設定<span class="p-sum" id="setsum"></span></span></summary>
+      <div class="more-grid">
+        <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
+        <span class="field"><label for="metsub">細分</label><select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select></span>
+        <span class="field"><label for="metgap">空拍</label><select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select></span>
+        <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
+        <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
+        <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
+        <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
+        <span class="field"><label for="meter">拍號</label><select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select></span>
+      </div>
+    </details>
   </div>
-  
-  <div class="loopbox" id="loopbox">
-    <div class="loop-head">
-      <label class="chk"><input type="checkbox" id="loopon"> 卡關鎖定：只練這一段</label>
-      <span class="badge info" id="loopsum" hidden></span>
-    </div>
-    <div class="loop-body" id="loopbody" hidden>
-      <label>從第 <input id="loopfrom" type="number" min="1" max="8" value="1" inputmode="numeric"> 組</label>
-      <label>到第 <input id="loopto" type="number" min="1" max="8" value="2" inputmode="numeric"> 組</label>
-      <button type="button" id="looppick">點選範圍</button>
-      <label class="chk"><input type="checkbox" id="loopslow"> 降速練（原速 70%）</label>
-      <span class="badge" id="effbpm" hidden></span>
-      <button id="loopoff" type="button">解除鎖定</button>
-    </div>
-  </div>
-  
-  <details class="p-more met-more">
-    <summary>節拍器設定</summary>
-    <div class="more-grid">
-      <label for="metsub">細分</label>
-      <select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select>
-      <label for="metgap">空拍</label>
-      <select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select>
-      <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
-      <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
-      <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
-      <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
-    </div>
-  </details>
-  
-  <details class="p-more extra-more">
-    <summary>更多設定</summary>
-    <div class="more-grid">
-      <label for="meter">拍號</label>
-      <select id="meter"><option value="4/4">4/4</option><option value="3/4">3/4</option><option value="6/8" disabled>6/8（即將推出）</option></select>
-      
-    </div>
-  </details>
 </section>
 
 <div class="sheetbar">
@@ -654,10 +641,6 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
     <button type="button" id="undo" disabled>上一張</button>
     <button type="button" id="favbtn">收藏</button>
     <button type="button" id="sharebtn">分享</button>
-  </div>
-  <div class="sheetbar-r">
-    
-    <label class="chk"><input type="checkbox" id="hideidx">隱藏卡號</label>
   </div>
 </div>
 <div id="bars" aria-live="polite"></div>
@@ -682,37 +665,34 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 <div><p class="lead">8 種常用基本技巧（Rudiments），循環練習左右手控制。</p></div>
 </header>
 <section class="panel" aria-label="基本技巧設定">
-  <div class="p-row">
+  <div class="p-row p-speed">
     <label for="bpm">速度</label>
     <div class="num"><button class="step" id="bminus" aria-label="減慢">−</button><input id="bpm" type="number" min="30" max="180" value="60" inputmode="numeric"><button class="step" id="bplus" aria-label="加快">＋</button></div>
     <button type="button" class="tap" id="tap">打拍</button>
     <span class="badge info" id="rampcur" hidden></span>
     <input id="brng" type="range" min="30" max="180" value="60" aria-label="速度">
   </div>
-  <div class="p-row">
+  <div class="p-row p-mix">
     <label class="chk"><input type="checkbox" id="dyn" checked>動態</label>
     <label class="chk"><input type="checkbox" id="met" checked>節拍器</label>
     <label class="chk"><input type="checkbox" id="drm" checked>鼓聲</label>
-    <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
     <label class="chk"><input type="checkbox" id="loopslow">降速練（原速 70%）</label>
     <span class="badge" id="effbpm" hidden></span>
     <label class="chk"><input type="checkbox" id="mirror">左右相反</label>
     <button class="play" id="play">▶ 播放</button>
+    <details class="p-more met-more">
+      <summary><span>節拍器設定<span class="p-sum" id="setsum"></span></span></summary>
+      <div class="more-grid">
+        <span class="field"><label for="cntin">預備拍</label><select id="cntin"><option value="0">關</option><option value="1" selected>1 小節</option><option value="2">2 小節</option></select></span>
+        <span class="field"><label for="metsub">細分</label><select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select></span>
+        <span class="field"><label for="metgap">空拍</label><select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select></span>
+        <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
+        <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
+        <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
+        <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
+      </div>
+    </details>
   </div>
-  
-  <details class="p-more met-more">
-    <summary>節拍器設定</summary>
-    <div class="more-grid">
-      <label for="metsub">細分</label>
-      <select id="metsub"><option value="16">十六分</option><option value="8">八分</option><option value="4">四分</option></select>
-      <label for="metgap">空拍</label>
-      <select id="metgap"><option value="0">關</option><option value="2-1">2 小節有聲・1 小節無聲</option><option value="2-2">2 小節有聲・2 小節無聲</option></select>
-      <label class="chk"><input type="checkbox" id="rampon">自動加速</label>
-      <label>每 <select id="rampbars"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select> 小節</label>
-      <label>加快 <input id="rampstep" type="number" min="1" max="10" value="4" inputmode="numeric"> BPM</label>
-      <label>最高 <input id="rampmax" type="number" min="30" max="180" value="180" inputmode="numeric"></label>
-    </div>
-  </details>
 </section>
 <div class="rud-wrap">
   <div class="rud-list" id="rudlist" role="listbox" aria-label="基本技巧清單"></div>
@@ -1177,6 +1157,41 @@ function applyMetUI(s){
   if(s.rampstep&&$("rampstep"))$("rampstep").value=String(s.rampstep);
   if(s.rampmax&&$("rampmax"))$("rampmax").value=String(s.rampmax);
 }
+function bindResponsiveControls(nodes,desktopParent,desktopBefore,mobileParent){
+  if(!desktopParent||!mobileParent)return ()=>{};
+  const mq=window.matchMedia("(max-width:639px)");
+  const place=isMob=>{
+    if(isMob){
+      const anchor=mobileParent.firstChild;
+      nodes.forEach(n=>{if(n)mobileParent.insertBefore(n,anchor)});
+    }else{
+      nodes.forEach(n=>{if(n)desktopParent.insertBefore(n,desktopBefore)});
+    }
+  };
+  place(mq.matches);
+  const onChange=e=>place(e.matches);
+  if(mq.addEventListener)mq.addEventListener("change",onChange);
+  else mq.addListener(onChange);
+  return ()=>{
+    if(mq.removeEventListener)mq.removeEventListener("change",onChange);
+    else mq.removeListener(onChange);
+  };
+}
+function metSummarySuffix(){
+  const $=id=>document.getElementById(id);
+  let s="";
+  if($("metgap")&&$("metgap").value!=="0")s+="・空拍";
+  if($("rampon")&&$("rampon").checked)s+="・加速";
+  return s;
+}
+function cntinText(){
+  const el=document.getElementById("cntin");
+  return ["關","1 小節","2 小節"][+(el?el.value:1)]??"1 小節";
+}
+function metSubText(){
+  const el=document.getElementById("metsub");
+  return el&&el.selectedOptions[0]?el.selectedOptions[0].textContent:"十六分";
+}
 
 window.PAGES={
 // ==================== 1. 切分音 ====================
@@ -1197,7 +1212,8 @@ cards:function(){
   const bpb=()=>meter==="3/4"?3:4;
   function loopState(){const n=clamp(inp.value),f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>=f,from:f,to:t,slow:lockSeg.slow}}
   function effBpm(){const base=playing&&readMetUI().rampon?rampCur:ui.bc($("bpm").value);return loopState().slow?Math.max(30,Math.round(base*.7)):base}
-  function saveCards(){store.save({cards:Object.assign({n:clamp(inp.value),bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,hideidx:$("hideidx").checked,diff,meter,lockSeg:loopState()},readMetUI())})}
+  function syncSetSummary(){const d={all:"全部",basic:"初級",inter:"中級"}[diff]||"全部";$("setsum").textContent=`${d}・預備 ${cntinText()}・${meter}・${metSubText()}${metSummarySuffix()}`}
+  function saveCards(){syncSetSummary();store.save({cards:Object.assign({n:clamp(inp.value),bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,hideidx:$("hideidx").checked,diff,meter,lockSeg:loopState()},readMetUI())})}
 
   const ui=initCommonUI({
     minBpm:30,maxBpm:180,defBpm:45,unit:"拍",
@@ -1209,7 +1225,8 @@ cards:function(){
   });
 
   function updateMeterUI(){
-    $("n-lbl").textContent=`拍數（${bpb()} 拍＝1 小節）`;
+    const lm=$("n-lbl").querySelector(".lbl-more");
+    if(lm)lm.textContent=`（${bpb()} 拍＝1 小節）`;
     $("sheet").classList.toggle("m34",meter==="3/4");
   }
   function markLoop(lo){
@@ -1391,12 +1408,14 @@ cards:function(){
   applyMetUI(saved);
   setDiffUI(diff);$("meter").value=meter;updateMeterUI();
   SH.bindFavorites("cards","切分音",getSnap,s=>applySnap(s,false));
+  const relResp=bindResponsiveControls([$("diffseg")],document.querySelector(".p-len"),$("go"),document.querySelector(".set-more .more-grid"));
   const relWL=SH.bindWakeLock(__on);
   const hq=SH.parseHashQuery();
   if(hq&&(hq.s||hq.ids))applySnap(hq,true);else draw(false);
+  syncSetSummary();
   ui.syncSpeedUI();
 
-  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL()};
+  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL();relResp()};
 },
 
 // ==================== 2. 輕重音 ====================
@@ -1418,7 +1437,8 @@ accent:function(){
   const subPerBeat=()=>feel==="triplet"?3:(feel==="swing"?2:4);
   function loopState(){const n=cl($("m").value,1,32,16),f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>=f,from:f,to:t,slow:lockSeg.slow}}
   function effBpm(){const base=playing&&readMetUI().rampon?rampCur:ui.bc($("bpm").value);return loopState().slow?Math.max(10,Math.round(base*.7)):base}
-  function saveAccent(){store.save({accent:Object.assign({m:cl($("m").value,1,32,16),mode:$("mode").value,stick,meter,feel,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,show:$("show").checked,showrl:$("showrl").checked,hideidx:$("hideidx").checked,lockSegAccent:loopState()},readMetUI())})}
+  function syncSetSummary(){const m=$("mode").value==="rand"?"隨機":"每拍 1 個";const st={alt:"交替",R:"右手",L:"左手",double:"雙跳",paradiddle:"複合跳"}[stick]||"交替";const fl={straight:"直線",triplet:"三連音",swing:"搖擺"}[feel]||"直線";$("setsum").textContent=`${m}・${st}・${meter}・${fl}・${metSubText()}${metSummarySuffix()}`}
+  function saveAccent(){syncSetSummary();store.save({accent:Object.assign({m:cl($("m").value,1,32,16),mode:$("mode").value,stick,meter,feel,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,show:$("show").checked,showrl:$("showrl").checked,hideidx:$("hideidx").checked,lockSegAccent:loopState()},readMetUI())})}
 
   const ui=initCommonUI({
     minBpm:10,maxBpm:180,defBpm:60,unit:"拍",bMinusId:"bm",bPlusId:"bp",
@@ -1430,7 +1450,8 @@ accent:function(){
   });
 
   function updateMeterUI(){
-    $("m-lbl").textContent=`拍數（${bpb()} 拍＝1 小節）`;
+    const lm=$("m-lbl").querySelector(".lbl-more");
+    if(lm)lm.textContent=`（${bpb()} 拍＝1 小節）`;
     $("sheet").classList.toggle("m34",meter==="3/4");
   }
   function markLoop(lo){
@@ -1627,12 +1648,14 @@ accent:function(){
   applyMetUI(saved);
   $("stick").value=stick;$("meter").value=meter;$("feel").value=feel;updateMeterUI();
   SH.bindFavorites("accent","輕重音",getSnap,s=>applySnap(s,false));
+  const relResp=bindResponsiveControls([$("f-mode"),$("f-stick")],document.querySelector(".p-len"),$("go"),document.querySelector(".set-more .more-grid"));
   const relWL=SH.bindWakeLock(__on);
   const hq=SH.parseHashQuery();
   if(hq&&(hq.s||hq.a))applySnap(hq,true);else gen(false);
+  syncSetSummary();
   renderAll16();ui.syncSpeedUI();
 
-  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL()};
+  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL();relResp()};
 },
 
 // ==================== 3. 切分音＋輕重拍 ====================
@@ -1653,7 +1676,8 @@ combo:function(){
   const bpb=()=>meter==="3/4"?3:4;
   function loopState(){const n=cl($("n").value,1,32,16),f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>=f,from:f,to:t,slow:lockSeg.slow}}
   function effBpm(){const base=playing&&readMetUI().rampon?rampCur:ui.bc($("bpm").value);return loopState().slow?Math.max(10,Math.round(base*.7)):base}
-  function saveCombo(){store.save({combo:Object.assign({n:cl($("n").value,1,32,16),mode:$("mode").value,diff,stick,meter,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,show:$("show").checked,showrl:$("showrl").checked,hideidx:$("hideidx").checked,lockSegCombo:loopState()},readMetUI())})}
+  function syncSetSummary(){const d={all:"全部",basic:"初級",inter:"中級"}[diff]||"全部";const m=$("mode").value==="rand"?"隨機":"每拍 1 個";const st={alt:"交替",R:"右手",L:"左手",double:"雙跳",paradiddle:"複合跳"}[stick]||"交替";$("setsum").textContent=`${d}・${m}・${st}・${meter}・預備 ${cntinText()}・${metSubText()}${metSummarySuffix()}`}
+  function saveCombo(){syncSetSummary();store.save({combo:Object.assign({n:cl($("n").value,1,32,16),mode:$("mode").value,diff,stick,meter,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,shownum:$("shownum").checked,show:$("show").checked,showrl:$("showrl").checked,hideidx:$("hideidx").checked,lockSegCombo:loopState()},readMetUI())})}
 
   const ui=initCommonUI({
     minBpm:10,maxBpm:180,defBpm:60,unit:"拍",
@@ -1665,7 +1689,8 @@ combo:function(){
   });
 
   function updateMeterUI(){
-    $("n-lbl").textContent=`拍數（${bpb()} 拍＝1 小節）`;
+    const lm=$("n-lbl").querySelector(".lbl-more");
+    if(lm)lm.textContent=`（${bpb()} 拍＝1 小節）`;
     $("sheet").classList.toggle("m34",meter==="3/4");
   }
   function markLoop(lo){
@@ -1839,12 +1864,14 @@ combo:function(){
   applyMetUI(saved);
   setDiffUI(diff);$("stick").value=stick;$("meter").value=meter;updateMeterUI();
   SH.bindFavorites("combo","切分音＋輕重拍",getSnap,s=>applySnap(s,false));
+  const relResp=bindResponsiveControls([$("diffseg"),$("f-mode"),$("f-stick")],document.querySelector(".p-len"),$("go"),document.querySelector(".set-more .more-grid"));
   const relWL=SH.bindWakeLock(__on);
   const hq=SH.parseHashQuery();
   if(hq&&(hq.s||hq.ids))applySnap(hq,true);else gen(false);
+  syncSetSummary();
   ui.syncSpeedUI();
 
-  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL()};
+  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL();relResp()};
 },
 
 // ==================== 4. 節奏律動 ====================
@@ -1871,7 +1898,8 @@ groove:function(){
   const isBackbeat=(beatInBar)=>meter==="3/4"?beatInBar===2:(beatInBar%2===1);
   function loopState(){const n=cl($("n").value,1,8,2),f=Math.max(1,Math.min(n,lockSeg.from|0||1)),t=Math.max(f,Math.min(n,lockSeg.to|0||f));return{on:lockSeg.on&&t>=f,from:f,to:t,slow:lockSeg.slow}}
   function effBpm(){const base=playing&&readMetUI().rampon?rampCur:ui.bc($("bpm").value);return loopState().slow?Math.max(10,Math.round(base*.7)):base}
-  function saveGroove(){store.save({groove:Object.assign({n:cl($("n").value,1,8,2),lvl:$("lvl").value,dens:$("dens").value,meter,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,hh:$("hh").checked,sn:$("sn").checked,bd:$("bd").checked,hideidx:$("hideidx").checked,lockSegGroove:loopState()},readMetUI())})}
+  function syncSetSummary(){const lv=$("lvl").value==="B"?"難":"易";const dn=$("dens").selectedOptions[0]?$("dens").selectedOptions[0].textContent:"不限";$("setsum").textContent=`${lv}・${dn}・${meter}・預備 ${cntinText()}・${metSubText()}${metSummarySuffix()}`}
+  function saveGroove(){syncSetSummary();store.save({groove:Object.assign({n:cl($("n").value,1,8,2),lvl:$("lvl").value,dens:$("dens").value,meter,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,hh:$("hh").checked,sn:$("sn").checked,bd:$("bd").checked,hideidx:$("hideidx").checked,lockSegGroove:loopState()},readMetUI())})}
 
   const ui=initCommonUI({
     minBpm:10,maxBpm:180,defBpm:60,unit:"組",
@@ -2065,12 +2093,14 @@ groove:function(){
   applyMetUI(saved);
   $("meter").value=meter;updateMeterUI();
   SH.bindFavorites("groove","節奏律動",getSnap,s=>applySnap(s,false));
+  const relResp=bindResponsiveControls([$("f-lvl"),$("f-dens")],document.querySelector(".p-len"),$("go"),document.querySelector(".set-more .more-grid"));
   const relWL=SH.bindWakeLock(__on);
   const hq=SH.parseHashQuery();
   if(hq&&(hq.s||hq.p))applySnap(hq,true);else gen(false);
+  syncSetSummary();
   ui.syncSpeedUI();
 
-  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL()};
+  return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL();relResp()};
 },
 
 // ==================== 5. 基本技巧（Rudiments） ====================
@@ -2113,7 +2143,8 @@ rudiments:function(){
   const curRud=()=>RUDS.find(r=>r.id===curId)||RUDS[0];
   const flip=h=>!mirror?h:(h==="R"?"L":h==="L"?"R":h==="r"?"l":h==="l"?"r":h);
   function effBpm(){const base=playing&&readMetUI().rampon?rampCur:ui.bc($("bpm").value);return $("loopslow").checked?Math.max(30,Math.round(base*.7)):base}
-  function saveRud(){store.save({rudiments:Object.assign({rudId:curId,mirror,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,slow:$("loopslow").checked},readMetUI())})}
+  function syncSetSummary(){$("setsum").textContent=`預備 ${cntinText()}・${metSubText()}${metSummarySuffix()}`}
+  function saveRud(){syncSetSummary();store.save({rudiments:Object.assign({rudId:curId,mirror,bpm:ui.bc($("bpm").value),dyn:$("dyn").checked,met:$("met").checked,drm:$("drm").checked,slow:$("loopslow").checked},readMetUI())})}
 
   const ui=initCommonUI({
     minBpm:30,maxBpm:180,defBpm:60,unit:"拍",
@@ -2243,6 +2274,7 @@ rudiments:function(){
   if(saved.slow!=null)$("loopslow").checked=!!saved.slow;
   $("mirror").checked=mirror;
   applyMetUI(saved);
+  syncSetSummary();
   renderList();renderStage();ui.syncSpeedUI();
   const relWL=SH.bindWakeLock(__on);
   return ()=>{try{stop()}catch(e){}__off.forEach(([e,f])=>document.removeEventListener(e,f));try{ac&&ac.close()}catch(e){}relWL()};
