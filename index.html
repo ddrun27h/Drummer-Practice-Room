@@ -1041,6 +1041,7 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
         </div>
       </div>
       <div class="tp-hits" id="tp3-hits" aria-live="off"></div>
+      <p class="tp-feel-note">手速完全不變（底層 Hi-hat）；A＝木魚拍點、B＝牛鈴拍點。</p>
     </div>
   </section>
 </div>
@@ -3034,8 +3035,11 @@ tempo:function(){
         if(a3Slot%curG===0&&p3Ab){a3Ab=p3Ab;p3Ab=null}
         const g=a3Ab==="a"?pr.gA:pr.gB;
         const isAcc=a3Slot%g===0;
-        SH.drum(ac,nextT,"snare",isAcc?0.68:0.18);
-        if(isAcc){SH.drum(ac,nextT,"kick",0.85);SH.click(ac,nextT,a3Slot===0?1:0,1)}
+        SH.drum(ac,nextT,"hat",isAcc?0.35:0.45);
+        if(isAcc){
+          if(a3Ab==="a")woodblock(ac,nextT,a3Slot===0);
+          else cowbell(ac,nextT,a3Slot===0);
+        }
         q.push([nextT,"t3-met",a3Slot]);
         nextT+=60/(st.t3.a*pr.gA);
         a3Slot=(a3Slot+1)%pr.cycle;
@@ -3043,6 +3047,38 @@ tempo:function(){
     }
   }
 
+  // 等速手法：A 拍點＝木魚（三角波＋正弦，880–1770 Hz），B 拍點＝牛鈴（雙方形波＋帶通，440–845 Hz），底層 Hi-hat 維持等速手速
+  function woodblock(a,t,downbeat){
+    const o1=a.createOscillator(),g1=a.createGain(),o2=a.createOscillator(),g2=a.createGain();
+    o1.type="triangle";o2.type="sine";
+    if(downbeat){
+      o1.frequency.setValueAtTime(1180,t);o1.frequency.exponentialRampToValueAtTime(1120,t+.035);
+      g1.gain.setValueAtTime(.55,t);g1.gain.exponentialRampToValueAtTime(.001,t+.065);
+      o2.frequency.setValueAtTime(1770,t);
+      g2.gain.setValueAtTime(.22,t);g2.gain.exponentialRampToValueAtTime(.001,t+.04);
+    }else{
+      o1.frequency.setValueAtTime(880,t);o1.frequency.exponentialRampToValueAtTime(840,t+.035);
+      g1.gain.setValueAtTime(.45,t);g1.gain.exponentialRampToValueAtTime(.001,t+.06);
+      o2.frequency.setValueAtTime(1320,t);
+      g2.gain.setValueAtTime(.16,t);g2.gain.exponentialRampToValueAtTime(.001,t+.035);
+    }
+    o1.connect(g1);g1.connect(SH.out(a));o2.connect(g2);g2.connect(SH.out(a));
+    o1.start(t);o1.stop(t+(downbeat?.075:.07));
+    o2.start(t);o2.stop(t+(downbeat?.05:.045));
+  }
+  function cowbell(a,t,downbeat){
+    const o1=a.createOscillator(),o2=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();
+    o1.type="square";o2.type="square";f.type="bandpass";f.Q.value=2.2;
+    if(downbeat){
+      o1.frequency.setValueAtTime(587,t);o2.frequency.setValueAtTime(845,t);f.frequency.setValueAtTime(1100,t);
+      g.gain.setValueAtTime(.48,t);g.gain.exponentialRampToValueAtTime(.001,t+.095);
+    }else{
+      o1.frequency.setValueAtTime(440,t);o2.frequency.setValueAtTime(634,t);f.frequency.setValueAtTime(850,t);
+      g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.001,t+.085);
+    }
+    o1.connect(f);o2.connect(f);f.connect(g);g.connect(SH.out(a));
+    o1.start(t);o2.start(t);o1.stop(t+(downbeat?.11:.10));o2.stop(t+(downbeat?.11:.10));
+  }
   let pulseT=0;
   function clearMarks(){
     document.querySelectorAll(".tp-slot.cur,.tp-mb.cur,.tp-mb-s .on,.tp-pulse.lit,.tp-tri-blk.cur,.tp-tri-dot.cur,.tp-sq.cur").forEach(e=>e.classList.remove("cur","on","lit"));
