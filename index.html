@@ -3034,8 +3034,8 @@ tempo:function(){
         if(a3Slot%curG===0&&p3Ab){a3Ab=p3Ab;p3Ab=null}
         const g=a3Ab==="a"?pr.gA:pr.gB;
         const isAcc=a3Slot%g===0;
-        SH.drum(ac,nextT,"snare",isAcc?0.92:0.32);
-        if(isAcc)SH.click(ac,nextT,a3Slot===0?1:0,0.65);
+        SH.drum(ac,nextT,"snare",isAcc?0.68:0.18);
+        if(isAcc){SH.drum(ac,nextT,"kick",0.85);SH.click(ac,nextT,a3Slot===0?1:0,1)}
         q.push([nextT,"t3-met",a3Slot]);
         nextT+=60/(st.t3.a*pr.gA);
         a3Slot=(a3Slot+1)%pr.cycle;
