@@ -248,6 +248,162 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 .sticky-bar .sb-val small{display:block;font-size:.68rem;color:var(--acc);font-weight:700}
 @media (min-width:1024px){.sticky-bar{display:none!important}}
 
+/* Tempo & Note Conversion (#tempo) */
+.tempo-main{max-width:960px}
+.tp-tabs{display:flex;width:100%;margin:0 auto 12px}
+.tp-tabs button{flex:1 1 0;min-width:0;white-space:nowrap}
+.tp-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (min-width:640px){.tp-tabs{width:fit-content}.tp-tabs button{flex:0 0 auto;padding:0 16px}}
+@media (max-width:359px){.tp-tabs button{padding:0 6px;font-size:.82rem}}
+
+.tp-ctl .p-row{gap:8px 10px}
+.tp-ctl .tp-row-end{margin-left:auto}
+@media (max-width:359px){
+  .tp-ctl input[type=number]{width:3.2em;padding:4px 4px}
+  .tp-ctl button.tap{padding:0 8px}
+}
+@media (max-width:639px){
+  .tp-ctl input[type=range]{display:none}
+  .tp-ctl #play{display:none}
+}
+
+/* Tab 1: Note-value chips */
+.tp-notes{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.tp-grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tp-gl{font-size:.78rem;font-weight:700;color:var(--sub);min-width:3em;flex:none;white-space:nowrap}
+.tp-chip{padding:0 10px;font-size:.86rem;font-weight:600;background:var(--paper);border:1px solid var(--bd);color:var(--ink);white-space:nowrap}
+.tp-chip[aria-checked="true"]{background:var(--hit);border-color:var(--hit);color:#fff;font-weight:700}
+.tp-grp-tri .chk{margin-left:auto;padding:0 2px;font-size:.86rem}
+@media (max-width:359px){
+  .tp-grp{gap:5px}
+  .tp-gl{min-width:2.7em;font-size:.74rem}
+  .tp-chip{padding:0 7px;font-size:.82rem}
+  .tp-grp-tri .chk{font-size:.82rem;gap:4px}
+}
+@media (min-width:640px){
+  .tp-notes{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .tp-gl{min-width:auto}
+}
+
+/* Tab 1: Beat-block visual grid */
+.tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.tp-grid.beats-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:480px){.tp-grid.beats-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:640px){
+  .tp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tp-grid.beats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.tp-beat{background:var(--paper);border:1px solid var(--bd);border-radius:8px;padding:4px 4px 6px;min-width:0}
+.tp-bh{font-size:.72rem;font-weight:700;color:var(--sub);text-align:center;line-height:1.2;margin-bottom:4px}
+.tp-slots{display:flex;gap:2px;min-width:0}
+.tp-slot{flex:1 1 0;min-width:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:42px;padding:4px 0 3px;border-radius:5px;position:relative;transition:background-color .04s}
+@media (min-width:640px){.tp-slot{min-height:48px}}
+.tp-slot.in-span{background:var(--loopbg)}
+.tp-slot.in-span::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--hit);opacity:.55}
+.tp-slot.span-s{border-top-left-radius:5px;border-bottom-left-radius:5px}
+.tp-slot.span-s::after{left:2px;border-top-left-radius:2px;border-bottom-left-radius:2px}
+.tp-slot.span-e{border-top-right-radius:5px;border-bottom-right-radius:5px}
+.tp-slot.span-e::after{right:2px;border-top-right-radius:2px;border-bottom-right-radius:2px}
+.tp-slot.span-alt{background:transparent}
+.tp-slot.span-alt::after{background:var(--line);opacity:.65}
+.tp-slot.cur{background:var(--cur)!important;outline:2px solid var(--hit);outline-offset:-2px;z-index:2}
+.tp-dot-on{width:10px;height:10px;border-radius:50%;background:var(--acc);display:block;flex:none}
+.tp-dot-sub{width:8px;height:8px;border-radius:50%;border:2px solid var(--acc);background:transparent;display:block;flex:none}
+.tp-dot-off{width:10px;height:10px;display:block;flex:none}
+.tp-slbl{font-size:.7rem;line-height:1.1;color:var(--sub);font-weight:600;white-space:nowrap}
+.tp-slot.cur .tp-slbl{color:var(--ink)}
+.tp-grid.dense .tp-slots{gap:1px}
+.tp-grid.dense .tp-dot-on{width:7px;height:7px}
+.tp-grid.dense .tp-dot-off{width:7px;height:7px}
+.tp-grid.dense .tp-slbl{font-size:.66rem}
+
+.tp-tip{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:.86rem;color:var(--ink);line-height:1.5}
+
+/* Tab 2: Meters & Beat blocks */
+.tp-mchips{display:flex;gap:6px;flex:1 1 100%}
+.tp-mchips button{flex:1 1 0;min-width:0;padding:0 4px;font-weight:700;font-size:.9rem;background:var(--bg);border:1px solid var(--bd);color:var(--ink)}
+.tp-mchips button[aria-checked="true"]{background:var(--hit);border-color:var(--hit);color:#fff}
+.tp-feel{display:flex;width:100%}
+.tp-feel button{flex:1 1 0;min-width:0}
+@media (max-width:359px){.tp-feel button{font-size:.78rem;padding:0 6px}}
+@media (min-width:640px){.tp-feel{width:fit-content}.tp-feel button{flex:0 0 auto;padding:0 12px}}
+
+.tp-meters{display:grid;gap:8px;margin-bottom:10px}
+.tp-meters.c-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-meters.c-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tp-meters.c-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-meters.c-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:480px){
+  .tp-meters.c-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tp-meters.c-6{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+.tp-mb{background:var(--paper);border:1px solid var(--bd);border-radius:10px;padding:12px 6px 10px;text-align:center;min-width:0;transition:background-color .04s,border-color .04s}
+.tp-mb.cur{background:var(--cur);border-color:var(--hit);outline:2px solid var(--hit);outline-offset:-2px}
+.tp-mb-n{font-size:1.6rem;font-weight:800;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tp-mb-s{display:flex;justify-content:center;gap:6px;margin-top:6px;font-size:.78rem;color:var(--sub);font-weight:600;flex-wrap:nowrap}
+.tp-mb-s span{min-width:1.1em;text-align:center}
+.tp-mb-s span.on{color:var(--acc);font-weight:800}
+.tp-feel-note{font-size:.84rem;color:var(--sub);margin:0;padding:4px 2px;line-height:1.5}
+
+/* Tab 3: BPM Converter */
+.tp-sub{display:flex;width:100%}
+.tp-sub button{flex:1 1 0;min-width:0;white-space:nowrap}
+.tp-sub button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (max-width:359px){.tp-sub button{font-size:.8rem;padding:0 6px}}
+@media (min-width:640px){.tp-sub{width:fit-content}.tp-sub button{flex:0 0 auto;padding:0 14px}}
+
+.tp-cbody{background:var(--paper);border:1px solid var(--bd);border-radius:10px;padding:14px}
+@media (max-width:359px){.tp-cbody{padding:10px}}
+.tp-cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 10px}
+@media (min-width:640px){.tp-cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tp-opt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:60px;padding:8px 10px;text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:8px;position:relative;width:100%}
+.tp-opt[aria-checked="true"]{border:2px solid var(--hit);background:var(--cur)}
+.tp-opt b{font-size:.86rem;color:var(--ink);line-height:1.25}
+.tp-opt span{font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.tp-opt .tp-pulse{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--line);opacity:.35;transition:transform .06s,opacity .06s,background-color .06s}
+.tp-opt .tp-pulse.lit{background:var(--acc);opacity:1;transform:scale(1.35)}
+
+.tp-link-wrap{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px}
+.tp-link-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tp-link-lbl{min-width:8.2em;font-weight:700;font-size:.9rem;color:var(--ink)}
+.tp-link-sep{color:var(--sub);font-weight:700;font-size:1rem;padding-left:3.4em;line-height:1}
+.tp-link-sep .h-arr{display:none}
+@media (min-width:640px){
+  .tp-link-wrap{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+  .tp-link-lbl{min-width:auto}
+  .tp-link-sep{padding-left:0}
+  .tp-link-sep .v-arr{display:none}
+  .tp-link-sep .h-arr{display:inline}
+}
+
+.tp-tri-vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tp-tri-blk{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;text-align:center}
+.tp-tri-blk.cur{border-color:var(--hit);background:var(--cur)}
+.tp-tri-dots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.tp-tri-dot{width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--bd);font-size:.76rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;color:var(--sub)}
+.tp-tri-dot.cur{background:var(--acc);border-color:var(--acc);color:#fff}
+
+.tp-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:12px}
+@media (min-width:768px){.tp-presets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tp-presets button{padding:6px 8px;font-size:.82rem;font-weight:600;background:var(--bg);border:1px solid var(--bd);color:var(--ink);white-space:nowrap}
+@media (max-width:359px){.tp-presets button{font-size:.76rem;padding:6px 4px}}
+.tp-presets button[aria-checked="true"]{background:var(--hit);border-color:var(--hit);color:#fff;font-weight:700}
+
+.tp-ab-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.tp-hits{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:10px;background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+.tp-hrow{display:flex;align-items:center;gap:4px}
+.tp-hrow.active .tp-hlbl{color:var(--hit)}
+.tp-hlbl{font-size:.78rem;font-weight:800;color:var(--sub);width:1.4em;flex:none}
+.tp-hsqs{display:flex;align-items:center;gap:3px;flex:1 1 auto;min-width:0}
+.tp-sq{flex:1 1 0;max-width:22px;height:18px;border-radius:3px;background:var(--paper);border:1px solid var(--bd);transition:background-color .04s}
+.tp-sq.gstart{margin-left:5px}
+.tp-sq.acc{border:2px solid var(--acc);background:var(--loopbg)}
+.tp-sq.cur{background:var(--hit)!important;border-color:var(--hit)!important}
+@media (max-width:359px){.tp-sq.gstart{margin-left:3px}.tp-hsqs{gap:2px}}
+
+.tp-sticky .sb-val{font-size:.9rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;padding:0 6px;white-space:nowrap}
+.tp-sticky .sb-bpm{display:inline-flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;font-weight:700}
+
 /* Toast */
 #toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.22);pointer-events:none;opacity:0;transition:opacity .2s}
 #toast.show{opacity:1}
@@ -276,6 +432,10 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 <h2 class="sec" id="sec-combo">組合練習</h2>
 <nav class="hm-list" aria-labelledby="sec-combo">
 <a class="hm-item" href="#combo"><b>切分音＋輕重拍</b></a>
+</nav>
+<h2 class="sec" id="sec-tools">輔助工具</h2>
+<nav class="hm-list" aria-labelledby="sec-tools">
+<a class="hm-item" href="#tempo"><b>節拍與音符換算</b><span>音符時值、各拍聽覺示範、BPM 換算</span></a>
 </nav>
 <div class="hm-log" id="hmlog">
   <div><span class="hm-log-txt" id="hmlog-txt">今天練習 0 分鐘</span><div class="hm-log-sub" id="hmlog-sub"></div></div>
@@ -738,6 +898,164 @@ main details.sec-det>summary{cursor:pointer;font-weight:600;margin-bottom:10px;m
 </section>
 <footer class="copy">© 2026 輝　版權所有 All rights reserved.</footer>
 </main></template>
+
+<template id="t-tempo"><main class="practice-main tempo-main">
+<div class="seg tp-tabs" id="tp-tabs" role="tablist" aria-label="節拍與音符換算分頁">
+  <button type="button" role="tab" data-tab="t1" aria-selected="true">音符時值</button>
+  <button type="button" role="tab" data-tab="t2" aria-selected="false">各拍與拍號</button>
+  <button type="button" role="tab" data-tab="t3" aria-selected="false">BPM 換算</button>
+</div>
+
+<!-- Tab 1: 音符時值 -->
+<div id="tp-p1">
+  <section class="panel tp-ctl">
+    <div class="p-row" id="tp1-row1">
+      <div class="num"><label for="tp1-bpm">速度</label><button type="button" class="step" id="tp1-bm" aria-label="降低速度">−</button><input id="tp1-bpm" type="number" min="40" max="160" value="70" aria-label="音符時值速度"><button type="button" class="step" id="tp1-bp" aria-label="提高速度">＋</button></div>
+      <button type="button" class="tap" id="tp1-tap">打拍</button>
+      <input id="tp1-brng" type="range" min="40" max="160" value="70" aria-label="音符時值速度滑桿">
+      <label class="chk" id="tp1-met-lbl"><input type="checkbox" id="tp1-met" checked>節拍器</label>
+      <button type="button" class="play tp-row-end" id="play">▶ 播放</button>
+    </div>
+  </section>
+  <section class="tp-stage">
+    <div class="tp-notes" id="tp1-notes" role="radiogroup" aria-label="音符時值">
+      <div class="tp-grp"><span class="tp-gl">二分</span><button type="button" class="tp-chip" role="radio" data-note="whole" aria-checked="false">全音符</button><button type="button" class="tp-chip" role="radio" data-note="half" aria-checked="false">二分音符</button><button type="button" class="tp-chip" role="radio" data-note="quarter" aria-checked="true">四分音符</button><button type="button" class="tp-chip" role="radio" data-note="eighth" aria-checked="false">八分音符</button><button type="button" class="tp-chip" role="radio" data-note="sixteenth" aria-checked="false">十六分音符</button><button type="button" class="tp-chip" role="radio" data-note="thirtysecond" aria-checked="false">三十二分音符</button></div>
+      <div class="tp-grp tp-grp-tri" id="tp1-tri-grp"><span class="tp-gl">三連音</span><button type="button" class="tp-chip" role="radio" data-note="triplet8" aria-checked="false">八分三連音</button><button type="button" class="tp-chip" role="radio" data-note="sextuplet" aria-checked="false">六連音</button></div>
+      <div class="tp-grp"><span class="tp-gl">附點</span><button type="button" class="tp-chip" role="radio" data-note="dot8" aria-checked="false">附點八分音符</button><button type="button" class="tp-chip" role="radio" data-note="dot4" aria-checked="false">附點四分音符</button></div>
+    </div>
+    <div class="tp-grid" id="tp1-grid" aria-live="off"></div>
+    <div class="tp-tip" id="tp1-tip"></div>
+  </section>
+</div>
+
+<!-- Tab 2: 各拍與拍號 -->
+<div id="tp-p2" hidden>
+  <section class="panel tp-ctl">
+    <div class="p-row">
+      <div class="tp-mchips" id="tp2-meters" role="radiogroup" aria-label="拍號">
+        <button type="button" role="radio" data-meter="4/4" aria-checked="true">4/4</button>
+        <button type="button" role="radio" data-meter="3/4" aria-checked="false">3/4</button>
+        <button type="button" role="radio" data-meter="2/2" aria-checked="false">2/2</button>
+        <button type="button" role="radio" data-meter="6/8" aria-checked="false">6/8</button>
+        <button type="button" role="radio" data-meter="12/8" aria-checked="false">12/8</button>
+      </div>
+    </div>
+    <div class="p-row" id="tp2-feel-row" hidden>
+      <div class="seg tp-feel" id="tp2-feel" role="radiogroup" aria-label="大拍或小拍感覺">
+        <button type="button" role="radio" data-feel="big" aria-checked="true" aria-pressed="true">2 大拍</button>
+        <button type="button" role="radio" data-feel="small" aria-checked="false" aria-pressed="false">4 小拍</button>
+      </div>
+    </div>
+    <div class="p-row" id="tp2-row3">
+      <div class="num"><label for="tp2-bpm">速度</label><button type="button" class="step" id="tp2-bm" aria-label="降低速度">−</button><input id="tp2-bpm" type="number" min="40" max="180" value="70" aria-label="拍號速度"><button type="button" class="step" id="tp2-bp" aria-label="提高速度">＋</button></div>
+      <button type="button" class="tap" id="tp2-tap">打拍</button>
+      <input id="tp2-brng" type="range" min="40" max="180" value="70" aria-label="拍號速度滑桿">
+    </div>
+    <div class="p-row">
+      <label class="chk"><input type="checkbox" id="tp2-sub">細分拍</label>
+      <label class="chk"><input type="checkbox" id="tp2-kit">鼓組示範</label>
+    </div>
+  </section>
+  <section class="tp-stage">
+    <div class="tp-meters c-4" id="tp2-grid" aria-live="off"></div>
+    <p class="tp-feel-note" id="tp2-note"></p>
+  </section>
+</div>
+
+<!-- Tab 3: BPM 換算 -->
+<div id="tp-p3" hidden>
+  <section class="panel tp-ctl">
+    <div class="p-row" id="tp3-row1">
+      <div class="seg tp-sub" id="tp3-sub" role="tablist" aria-label="BPM 換算模式">
+        <button type="button" role="tab" data-sub="halfdouble" aria-selected="true">半速／倍速</button>
+        <button type="button" role="tab" data-sub="triple" aria-selected="false">三倍換算</button>
+        <button type="button" role="tab" data-sub="metric" aria-selected="false">等速手法</button>
+      </div>
+    </div>
+  </section>
+  <section class="tp-stage">
+    <!-- 3.1 半速／倍速 -->
+    <div class="tp-cbody" id="tp3-hd">
+      <div class="p-row">
+        <div class="num"><label for="tp3-base">原速（四分）</label><button type="button" class="step" id="tp3-basem" aria-label="降低原速">−</button><input id="tp3-base" type="number" min="40" max="200" value="120" aria-label="原速四分"><button type="button" class="step" id="tp3-basep" aria-label="提高原速">＋</button></div>
+      </div>
+      <div class="tp-cgrid" id="tp3-units" role="radiogroup" aria-label="打點單位">
+        <button type="button" class="tp-opt" role="radio" data-unit="1x" aria-checked="true"><b>原速 1x</b><span id="tp3-u-1x">四分 = 120</span><i class="tp-pulse"></i></button>
+        <button type="button" class="tp-opt" role="radio" data-unit="half13" aria-checked="false"><b>半速 0.5x（1、3 拍）</b><span id="tp3-u-h13">二分 = 60</span><i class="tp-pulse"></i></button>
+        <button type="button" class="tp-opt" role="radio" data-unit="half24" aria-checked="false"><b>半速 0.5x（2、4 反拍）</b><span id="tp3-u-h24">二分 = 60</span><i class="tp-pulse"></i></button>
+        <button type="button" class="tp-opt" role="radio" data-unit="2x" aria-checked="false"><b>倍速 2x</b><span id="tp3-u-2x">八分 = 240</span><i class="tp-pulse"></i></button>
+      </div>
+      <p class="tp-feel-note">同一速度，只是打點的單位不同。</p>
+    </div>
+
+    <!-- 3.2 三倍換算 -->
+    <div class="tp-cbody" id="tp3-tri" hidden>
+      <p class="tp-feel-note" style="margin-bottom:4px">6/8、12/8 大拍與小拍換算</p>
+      <div class="tp-link-wrap">
+        <div class="tp-link-row">
+          <label class="tp-link-lbl" for="tp3-big">大拍（附點四分）</label>
+          <div class="num"><button type="button" class="step" id="tp3-bigm" aria-label="降低大拍速度">−</button><input id="tp3-big" type="number" min="20" max="100" value="60" aria-label="大拍附點四分"><button type="button" class="step" id="tp3-bigp" aria-label="提高大拍速度">＋</button></div>
+        </div>
+        <div class="tp-link-sep" aria-hidden="true"><span class="v-arr">⇅</span><span class="h-arr">↔</span></div>
+        <div class="tp-link-row">
+          <label class="tp-link-lbl" for="tp3-small">小拍（八分）</label>
+          <div class="num"><button type="button" class="step" id="tp3-smallm" aria-label="降低小拍速度">−</button><input id="tp3-small" type="number" min="60" max="300" value="180" aria-label="小拍八分"><button type="button" class="step" id="tp3-smallp" aria-label="提高小拍速度">＋</button></div>
+        </div>
+      </div>
+      <div class="tp-ab-row">
+        <div class="seg" id="tp3-tri-ab" role="radiogroup" aria-label="聽大拍或聽小拍">
+          <button type="button" role="radio" data-tab3="big" aria-checked="true" aria-pressed="true">聽大拍</button>
+          <button type="button" role="radio" data-tab3="small" aria-checked="false" aria-pressed="false">聽小拍</button>
+        </div>
+      </div>
+      <div class="tp-tri-vis" id="tp3-tri-vis" aria-live="off">
+        <div class="tp-tri-blk" data-tb="0"><b>大拍 1</b><div class="tp-tri-dots"><span class="tp-tri-dot" data-ts="0">1</span><span class="tp-tri-dot" data-ts="1">2</span><span class="tp-tri-dot" data-ts="2">3</span></div></div>
+        <div class="tp-tri-blk" data-tb="1"><b>大拍 2</b><div class="tp-tri-dots"><span class="tp-tri-dot" data-ts="3">4</span><span class="tp-tri-dot" data-ts="4">5</span><span class="tp-tri-dot" data-ts="5">6</span></div></div>
+      </div>
+    </div>
+
+    <!-- 3.3 等速手法 -->
+    <div class="tp-cbody" id="tp3-met" hidden>
+      <div class="tp-presets" id="tp3-presets" role="radiogroup" aria-label="等速手法組合">
+        <button type="button" role="radio" data-preset="0" aria-checked="true">十六分 ↔ 八分三連音</button>
+        <button type="button" role="radio" data-preset="1" aria-checked="false">十六分 ↔ 六連音</button>
+        <button type="button" role="radio" data-preset="2" aria-checked="false">八分 ↔ 十六分</button>
+        <button type="button" role="radio" data-preset="3" aria-checked="false">八分 ↔ 八分三連音</button>
+      </div>
+      <div class="tp-link-wrap">
+        <div class="tp-link-row">
+          <label class="tp-link-lbl" id="tp3-albl" for="tp3-a">A 十六分</label>
+          <div class="num"><button type="button" class="step" id="tp3-am" aria-label="降低 A 速度">−</button><input id="tp3-a" type="number" min="30" max="240" value="90" aria-label="A 速度"><button type="button" class="step" id="tp3-ap" aria-label="提高 A 速度">＋</button></div>
+        </div>
+        <div class="tp-link-sep" aria-hidden="true"><span class="v-arr">⇅</span><span class="h-arr">↔</span></div>
+        <div class="tp-link-row">
+          <label class="tp-link-lbl" id="tp3-blbl" for="tp3-b">B 八分三連音</label>
+          <div class="num"><button type="button" class="step" id="tp3-bm" aria-label="降低 B 速度">−</button><input id="tp3-b" type="number" min="30" max="240" value="120" aria-label="B 速度"><button type="button" class="step" id="tp3-bp" aria-label="提高 B 速度">＋</button></div>
+        </div>
+      </div>
+      <div class="tp-ab-row">
+        <span class="badge info" id="tp3-strokes">每分鐘打擊數 360 下/分</span>
+        <div class="seg" id="tp3-met-ab" role="radiogroup" aria-label="聽 A 或聽 B">
+          <button type="button" role="radio" data-ab="a" aria-checked="true" aria-pressed="true">聽 A</button>
+          <button type="button" role="radio" data-ab="b" aria-checked="false" aria-pressed="false">聽 B</button>
+        </div>
+      </div>
+      <div class="tp-hits" id="tp3-hits" aria-live="off"></div>
+    </div>
+  </section>
+</div>
+
+<footer class="copy">© 2026 輝　版權所有 All rights reserved.</footer>
+<div class="sticky-bar tp-sticky" id="tp-sticky">
+  <button type="button" class="sb-play" id="sb-play">▶ 播放</button>
+  <div class="sb-bpm" id="sb-bpm-wrap">
+    <button type="button" id="sb-bm" aria-label="降低速度">−</button>
+    <span id="sb-bpm">70 BPM</span>
+    <button type="button" id="sb-bp" aria-label="提高速度">＋</button>
+  </div>
+  <span class="sb-val" id="sb-val" hidden></span>
+</div>
+</main></template>
 <script>
 const SH=(function(){
 const INK="var(--ink)",N=(d)=>["n",d],R=(d)=>["r",d];
@@ -884,9 +1202,10 @@ function drum(a,t,kind,v){
   const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);
   g.gain.setValueAtTime(Math.max(.002,v),t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(out(a));o.start(t);o.stop(t+.2);
 }
-function click(a,t,accent){
+function click(a,t,accent,gainScale){
+  const sc=gainScale==null?1:gainScale;
   const o=a.createOscillator(),g=a.createGain();o.type="sine";const f=accent?1000:700;
-  o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(accent?.35:.2,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);
+  o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(Math.max(.002,(accent?.35:.2)*sc),t);g.gain.exponentialRampToValueAtTime(.001,t+(sc<1?.03:.04));
   o.connect(g);g.connect(out(a));o.start(t);o.stop(t+.06);
 }
 function metClick(stepInBar,subPerBeat,metSub,barIdx,gapMode){
@@ -2309,13 +2628,607 @@ log:function(){
   };
   renderLog();
   return ()=>{clearInterval(iv)};
+},
+
+// ==================== 7. 節拍與音符換算 ====================
+tempo:function(){
+  const $=id=>document.getElementById(id);
+  const __off=[],__on=(e,f)=>{document.addEventListener(e,f);__off.push([e,f])};
+  const cl=(v,a,b,d)=>{v=parseInt(v,10);return isNaN(v)?d:Math.max(a,Math.min(b,v))};
+  const fmtHalf=n=>n%2===0?String(n/2):(n/2).toFixed(1);
+
+  const NOTE_DEFS={
+    whole:{beats:4,spb:4,lbl:["1","e","&","a"],onsets:[0],spans:[[0,16]],tip:"全音符 ＝ 4 拍，一小節 1 個音。"},
+    half:{beats:4,spb:4,lbl:["1","e","&","a"],onsets:[0,8],spans:[[0,8],[8,8]],tip:"二分音符 ＝ 2 拍，一小節 2 個音。"},
+    quarter:{beats:4,spb:4,lbl:["1","e","&","a"],onsets:[0,4,8,12],spans:[[0,4],[4,4],[8,4],[12,4]],tip:"四分音符 ＝ 1 拍，和小節裡的每一拍一樣長。"},
+    eighth:{beats:4,spb:4,lbl:["1","e","&","a"],onsets:[0,2,4,6,8,10,12,14],spans:[[0,2],[2,2],[4,2],[6,2],[8,2],[10,2],[12,2],[14,2]],tip:"八分音符 ＝ 1/2 拍，1 拍 2 個音，數「1 &」。"},
+    sixteenth:{beats:4,spb:4,lbl:["1","e","&","a"],onsets:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],spans:Array.from({length:16},(_,i)=>[i,1]),tip:"十六分音符 ＝ 1/4 拍，1 拍 4 個音，數「1 e & a」。"},
+    thirtysecond:{beats:4,spb:8,lbl:["1","","e","","&","","a",""],dense:true,onsets:Array.from({length:32},(_,i)=>i),spans:Array.from({length:32},(_,i)=>[i,1]),tip:"三十二分音符 ＝ 1/8 拍，1 拍 8 個音，每兩個十六分中間再加一個。"},
+    triplet8:{beats:4,spb:3,lbl:["1","trip","let"],onsets:Array.from({length:12},(_,i)=>i),spans:Array.from({length:12},(_,i)=>[i,1]),tip:"八分三連音 ＝ 1 拍平均分成 3 個音，數「1 trip let」。"},
+    sextuplet:{beats:4,spb:6,lbl:["1","","trip","","let",""],dense:true,onsets:Array.from({length:24},(_,i)=>i),spans:Array.from({length:24},(_,i)=>[i,1]),tip:"六連音 ＝ 1 拍平均分成 6 個音，等於三連音再各分兩半。"},
+    dot8:{beats:4,spb:4,lbl:["1","e","&","a"],onsets:[0,4,8,12],subOnsets:[3,7,11,15],spans:[[0,3,0],[3,1,1],[4,3,0],[7,1,1],[8,3,0],[11,1,1],[12,3,0],[15,1,1]],tip:"附點八分音符 ＝ 原長 × 1.5 ＝ 3 格十六分（示範搭配 1 格十六分，就是切分音卡片「14」）。"},
+    dot4:{beats:3,spb:4,lbl:["1","e","&","a"],onsets:[0,6],spans:[[0,6],[6,6]],tip:"附點四分音符 ＝ 1.5 拍 ＝ 3 個八分 ＝ 6 格十六分。"}
+  };
+
+  const METER_NOTES={
+    "4/4":"最常見的流行／搖滾拍號，4 個四分拍，反拍通常在 2、4 拍。",
+    "3/4":"華爾滋拍號，每小節 3 拍，感覺是「重—輕—輕」。",
+    "2/2":"二二拍（Cut Time），同樣長度改成數 2 大拍，快歌聽起來不會那麼趕。",
+    "6/8":"通常感覺成 2 大拍（1-2-3、4-5-6）；慢板抒情歌才會拆成 6 小拍。",
+    "12/8":"4 大拍的三連音律動（每拍 3 個八分），常見於慢板藍調與 R&B。"
+  };
+
+  const PRESETS=[
+    {aName:"十六分",bName:"八分三連音",gA:4,gB:3,defA:90,defB:120,cycle:12},
+    {aName:"十六分",bName:"六連音",gA:4,gB:6,defA:120,defB:80,cycle:12},
+    {aName:"八分",bName:"十六分",gA:2,gB:4,defA:160,defB:80,cycle:8},
+    {aName:"八分",bName:"八分三連音",gA:2,gB:3,defA:120,defB:80,cycle:6}
+  ];
+
+  const saved=(SH.store.load().tempo)||{};
+  const s1=saved.t1||{},s2=saved.t2||{},s3=saved.t3||{};
+  const validTabs={t1:1,t2:1,t3:1},validSubs={halfdouble:1,triple:1,metric:1};
+  const validMeters={"4/4":1,"3/4":1,"2/2":1,"6/8":1,"12/8":1};
+  const validUnits={"1x":1,half13:1,half24:1,"2x":1};
+
+  const st={
+    tab:validTabs[saved.tab]?saved.tab:"t1",
+    sub:validSubs[saved.sub]?saved.sub:"halfdouble",
+    t1:{
+      bpm:cl(s1.bpm,40,160,70),
+      note:NOTE_DEFS[s1.note]?s1.note:"quarter",
+      met:s1.met!=null?!!s1.met:true
+    },
+    t2:{
+      bpm:cl(s2.bpm,40,180,70),
+      meter:validMeters[s2.meter]?s2.meter:"4/4",
+      feel22:s2.feel22==="small"?"small":"big",
+      feel68:s2.feel68==="small"?"small":"big",
+      subdiv:!!s2.subdiv,
+      kit:!!s2.kit
+    },
+    t3:{
+      base:cl(s3.base,40,200,120),
+      unit:validUnits[s3.unit]?s3.unit:"1x",
+      big:cl(s3.big,20,100,60),
+      small:cl(s3.small,60,300,180),
+      preset:cl(s3.preset,0,3,0),
+      a:cl(s3.a,30,240,90),
+      b:cl(s3.b,30,240,120),
+      ab:s3.ab==="b"?"b":"a",
+      triAb:s3.triAb==="small"?"small":"big"
+    }
+  };
+  st.t3.small=Math.max(60,Math.min(300,st.t3.big*3));
+  {
+    const pr=PRESETS[st.t3.preset];
+    st.t3.b=Math.max(30,Math.min(240,Math.round(st.t3.a*pr.gA/pr.gB)));
+  }
+
+  function save(){
+    SH.store.save({tempo:{
+      tab:st.tab,sub:st.sub,
+      t1:{bpm:st.t1.bpm,note:st.t1.note,met:st.t1.met},
+      t2:{bpm:st.t2.bpm,meter:st.t2.meter,feel22:st.t2.feel22,feel68:st.t2.feel68,subdiv:st.t2.subdiv,kit:st.t2.kit},
+      t3:{base:st.t3.base,unit:st.t3.unit,big:st.t3.big,small:st.t3.small,preset:st.t3.preset,a:st.t3.a,b:st.t3.b,ab:st.t3.ab,triAb:st.t3.triAb}
+    }});
+  }
+
+  const playBtn=$("play"),metLbl=$("tp1-met-lbl");
+  function syncMetPlacement(){
+    if(window.innerWidth>=412){
+      const row=$("tp1-row1");
+      if(metLbl.parentNode!==row)row.insertBefore(metLbl,playBtn.parentNode===row?playBtn:null);
+    }else{
+      const grp=$("tp1-tri-grp");
+      if(metLbl.parentNode!==grp)grp.appendChild(metLbl);
+    }
+  }
+  const onResize=()=>syncMetPlacement();
+  window.addEventListener("resize",onResize);
+
+  let ac=null,timer=0,raf=0,playing=false,nextT=0,q=[];
+  let a1Note=st.t1.note,p1Note=null,a1Beat=0,a1Sub=0;
+  let a2Meter=st.t2.meter,a2Feel="big",p2Change=false,a2Slot=0;
+  let a3Unit=st.t3.unit,p3Unit=null,a3TriAb=st.t3.triAb,p3TriAb=null,a3Ab=st.t3.ab,p3Ab=null,a3Slot=0;
+
+  function curFeelFor(meter){return meter==="2/2"?st.t2.feel22:meter==="6/8"?st.t2.feel68:"big"}
+
+  function renderT1Grid(noteId){
+    const def=NOTE_DEFS[noteId]||NOTE_DEFS.quarter;
+    const grid=$("tp1-grid");
+    grid.className="tp-grid"+(def.beats===3?" beats-3":"")+(def.dense?" dense":"");
+    const onsetSet=new Set(def.onsets||[]);
+    const subSet=new Set(def.subOnsets||[]);
+    const spanInfo=Array(def.beats*def.spb).fill(null);
+    def.spans.forEach(([s,len,alt])=>{
+      for(let i=0;i<len;i++)spanInfo[s+i]={start:i===0,end:i===len-1,alt:!!alt};
+    });
+    let out="";
+    for(let b=0;b<def.beats;b++){
+      out+='<div class="tp-beat"><div class="tp-bh">'+(b+1)+'</div><div class="tp-slots">';
+      for(let s=0;s<def.spb;s++){
+        const idx=b*def.spb+s;
+        const sp=spanInfo[idx];
+        const cls=["tp-slot"];
+        if(sp){cls.push("in-span");if(sp.start)cls.push("span-s");if(sp.end)cls.push("span-e");if(sp.alt)cls.push("span-alt")}
+        const dot=onsetSet.has(idx)?'<i class="tp-dot-on"></i>':subSet.has(idx)?'<i class="tp-dot-sub"></i>':'<i class="tp-dot-off"></i>';
+        const lbl=s===0?String(b+1):(def.lbl[s]||"");
+        out+='<div class="'+cls.join(" ")+'" data-s="'+idx+'">'+dot+'<span class="tp-slbl">'+lbl+'</span></div>';
+      }
+      out+='</div></div>';
+    }
+    grid.innerHTML=out;
+    $("tp1-tip").textContent=def.tip;
+  }
+
+  function syncT1UI(){
+    $("tp1-bpm").value=st.t1.bpm;
+    $("tp1-brng").value=st.t1.bpm;
+    $("tp1-met").checked=st.t1.met;
+    $("tp1-notes").querySelectorAll(".tp-chip").forEach(b=>b.setAttribute("aria-checked",b.dataset.note===st.t1.note?"true":"false"));
+    if(!playing){a1Note=st.t1.note;renderT1Grid(a1Note)}
+    syncSticky();
+  }
+
+  function getMeterSpec(meter,feel,subdiv){
+    if(meter==="4/4"){
+      return {
+        cards:4,gridCls:"c-4",slots:16,spCard:4,
+        slotDur:bpm=>(60/bpm)/4,
+        syl:(c)=>subdiv?[String(c+1),"e","&","a"]:[String(c+1)],
+        sylIdx:(s)=>subdiv?(s%4):0,
+        clickAt:(s)=>s===0?1:(s%4===0?0:(subdiv?0.5:null)),
+        groove:(s)=>{if(s%2!==0)return null;const e=s/2;return{hat:e%2===0?1.0:0.42,kick:e===0||e===4,snare:(e===2||e===6)?0.82:0}}
+      };
+    }
+    if(meter==="3/4"){
+      return {
+        cards:3,gridCls:"c-3",slots:12,spCard:4,
+        slotDur:bpm=>(60/bpm)/4,
+        syl:(c)=>subdiv?[String(c+1),"e","&","a"]:[String(c+1)],
+        sylIdx:(s)=>subdiv?(s%4):0,
+        clickAt:(s)=>s===0?1:(s%4===0?0:(subdiv?0.5:null)),
+        groove:(s)=>{if(s%2!==0)return null;const e=s/2;return{hat:e%2===0?0.95:0.4,kick:e===0,snare:(e===2||e===4)?0.55:0}}
+      };
+    }
+    if(meter==="2/2"&&feel==="big"){
+      return {
+        cards:2,gridCls:"c-2",slots:8,spCard:4,
+        slotDur:bpm=>(60/bpm)/4,
+        syl:(c)=>subdiv?[String(c+1),"&"]:[String(c+1)],
+        sylIdx:(s)=>subdiv?((s%4)<2?0:1):0,
+        clickAt:(s)=>s===0?1:(s===4?0:(subdiv&&(s===2||s===6)?0.5:null)),
+        groove:(s)=>({hat:(s%2===0)?0.9:0,kick:s===0||s===4,snare:(s===2||s===6)?0.82:0})
+      };
+    }
+    if(meter==="2/2"){
+      return {
+        cards:4,gridCls:"c-4",slots:8,spCard:2,
+        slotDur:bpm=>(60/bpm)/2,
+        syl:(c)=>subdiv?[String(c+1),"&"]:[String(c+1)],
+        sylIdx:(s)=>subdiv?(s%2):0,
+        clickAt:(s)=>s===0?1:(s%2===0?0:(subdiv?0.5:null)),
+        groove:(s)=>({hat:(s%2===0)?0.9:0,kick:s===0||s===4,snare:(s===2||s===6)?0.82:0})
+      };
+    }
+    if(meter==="6/8"&&feel==="big"){
+      return {
+        cards:2,gridCls:"c-2",slots:6,spCard:3,
+        slotDur:bpm=>(60/bpm)/3,
+        syl:(c)=>c===0?["1","2","3"]:["4","5","6"],
+        sylIdx:(s)=>s%3,
+        clickAt:(s)=>s===0?1:(s===3?0:(subdiv?0.5:null)),
+        groove:(s)=>({hat:(s===0||s===3)?1.0:0.42,kick:s===0,snare:s===3?0.85:0})
+      };
+    }
+    if(meter==="6/8"){
+      return {
+        cards:6,gridCls:"c-6",slots:12,spCard:2,
+        slotDur:bpm=>(60/bpm)/2,
+        syl:(c)=>subdiv?[String(c+1),"&"]:[String(c+1)],
+        sylIdx:(s)=>subdiv?(s%2):0,
+        clickAt:(s)=>s===0?1:(s===6?0:(s%2===0?0.75:(subdiv?0.45:null))),
+        groove:(s)=>{if(s%2!==0)return null;const e=s/2;return{hat:(e===0||e===3)?1.0:0.42,kick:e===0,snare:e===3?0.85:0}}
+      };
+    }
+    return {
+      cards:4,gridCls:"c-4",slots:12,spCard:3,
+      slotDur:bpm=>(60/bpm)/3,
+      syl:(c)=>[String(c*3+1),String(c*3+2),String(c*3+3)],
+      sylIdx:(s)=>s%3,
+      clickAt:(s)=>s===0?1:(s%3===0?0:(subdiv?0.5:null)),
+      groove:(s)=>({hat:(s%3===0)?1.0:0.42,kick:s===0||s===6,snare:(s===3||s===9)?0.85:0})
+    };
+  }
+
+  function renderT2Grid(meter,feel){
+    const spec=getMeterSpec(meter,feel,st.t2.subdiv);
+    const grid=$("tp2-grid");
+    grid.className="tp-meters "+spec.gridCls;
+    let out="";
+    for(let c=0;c<spec.cards;c++){
+      const syls=spec.syl(c).map((tx,i)=>'<span data-sy="'+i+'">'+tx+'</span>').join("");
+      out+='<div class="tp-mb" data-c="'+c+'"><div class="tp-mb-n">'+(c+1)+'</div><div class="tp-mb-s">'+syls+'</div></div>';
+    }
+    grid.innerHTML=out;
+    $("tp2-note").textContent=METER_NOTES[meter]||"";
+  }
+
+  function syncT2UI(){
+    $("tp2-bpm").value=st.t2.bpm;
+    $("tp2-brng").value=st.t2.bpm;
+    $("tp2-sub").checked=st.t2.subdiv;
+    $("tp2-kit").checked=st.t2.kit;
+    $("tp2-meters").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",b.dataset.meter===st.t2.meter?"true":"false"));
+    const showFeel=st.t2.meter==="2/2"||st.t2.meter==="6/8";
+    $("tp2-feel-row").hidden=!showFeel;
+    if(showFeel){
+      const btns=$("tp2-feel").querySelectorAll("button");
+      if(st.t2.meter==="2/2"){btns[0].textContent="2 大拍";btns[1].textContent="4 小拍"}
+      else{btns[0].textContent="2 大拍（附點四分）";btns[1].textContent="6 小拍（八分）"}
+      const f=curFeelFor(st.t2.meter);
+      btns.forEach(b=>{const on=b.dataset.feel===f;b.setAttribute("aria-checked",on?"true":"false");b.setAttribute("aria-pressed",on?"true":"false")});
+    }
+    if(!playing){a2Meter=st.t2.meter;a2Feel=curFeelFor(st.t2.meter);renderT2Grid(a2Meter,a2Feel)}
+    else renderT2Grid(a2Meter,a2Feel);
+    syncSticky();
+  }
+
+  function renderT3Hits(){
+    const pr=PRESETS[st.t3.preset];
+    const mkRow=(lbl,g,active)=>{
+      let sq="";
+      for(let i=0;i<pr.cycle;i++){
+        const cls=["tp-sq"];
+        if(i>0&&i%g===0)cls.push("gstart");
+        if(i%g===0)cls.push("acc");
+        sq+='<i class="'+cls.join(" ")+'" data-hi="'+i+'"></i>';
+      }
+      return '<div class="tp-hrow'+(active?" active":"")+'"><span class="tp-hlbl">'+lbl+'</span><div class="tp-hsqs">'+sq+'</div></div>';
+    };
+    $("tp3-hits").innerHTML=mkRow("A",pr.gA,st.t3.ab==="a")+mkRow("B",pr.gB,st.t3.ab==="b");
+  }
+
+  function syncT3UI(){
+    $("tp3-sub").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.sub===st.sub?"true":"false"));
+    $("tp3-hd").hidden=st.sub!=="halfdouble";
+    $("tp3-tri").hidden=st.sub!=="triple";
+    $("tp3-met").hidden=st.sub!=="metric";
+
+    $("tp3-base").value=st.t3.base;
+    $("tp3-u-1x").textContent="四分 = "+st.t3.base;
+    $("tp3-u-h13").textContent="二分 = "+fmtHalf(st.t3.base);
+    $("tp3-u-h24").textContent="二分 = "+fmtHalf(st.t3.base);
+    $("tp3-u-2x").textContent="八分 = "+(st.t3.base*2);
+    $("tp3-units").querySelectorAll(".tp-opt").forEach(b=>b.setAttribute("aria-checked",b.dataset.unit===st.t3.unit?"true":"false"));
+
+    $("tp3-big").value=st.t3.big;
+    $("tp3-small").value=st.t3.small;
+    $("tp3-tri-ab").querySelectorAll("button").forEach(b=>{const on=b.dataset.tab3===st.t3.triAb;b.setAttribute("aria-checked",on?"true":"false");b.setAttribute("aria-pressed",on?"true":"false")});
+
+    const pr=PRESETS[st.t3.preset];
+    $("tp3-presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-checked",Number(b.dataset.preset)===st.t3.preset?"true":"false"));
+    $("tp3-albl").textContent="A "+pr.aName;
+    $("tp3-blbl").textContent="B "+pr.bName;
+    $("tp3-a").value=st.t3.a;
+    $("tp3-b").value=st.t3.b;
+    const strokes=st.t3.a*pr.gA;
+    $("tp3-strokes").textContent="每分鐘打擊數 "+strokes+" 下/分";
+    $("tp3-met-ab").querySelectorAll("button").forEach(b=>{const on=b.dataset.ab===st.t3.ab;b.setAttribute("aria-checked",on?"true":"false");b.setAttribute("aria-pressed",on?"true":"false")});
+    renderT3Hits();
+    syncSticky();
+  }
+
+  function currentStickyVal(){
+    if(st.sub==="halfdouble"){
+      if(st.t3.unit==="1x")return "四分 = "+st.t3.base;
+      if(st.t3.unit==="2x")return "八分 = "+(st.t3.base*2);
+      return "二分 = "+fmtHalf(st.t3.base);
+    }
+    if(st.sub==="triple")return st.t3.triAb==="big"?("附點四分 = "+st.t3.big):("八分 = "+st.t3.small);
+    const pr=PRESETS[st.t3.preset];
+    return (st.t3.a*pr.gA)+" 下/分";
+  }
+
+  function syncSticky(){
+    const isT3=st.tab==="t3";
+    $("sb-bpm-wrap").hidden=isT3;
+    $("sb-val").hidden=!isT3;
+    if(!isT3)$("sb-bpm").textContent=(st.tab==="t1"?st.t1.bpm:st.t2.bpm)+" BPM";
+    else $("sb-val").textContent=currentStickyVal();
+    const lbl=playing?"■ 停止":"▶ 播放";
+    playBtn.textContent=lbl;
+    $("sb-play").textContent=lbl;
+  }
+
+  function switchTab(tab){
+    if(playing)stop();
+    st.tab=tab;
+    $("tp-tabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===tab?"true":"false"));
+    $("tp-p1").hidden=tab!=="t1";
+    $("tp-p2").hidden=tab!=="t2";
+    $("tp-p3").hidden=tab!=="t3";
+    if(tab==="t1"){$("tp1-row1").appendChild(playBtn);syncMetPlacement()}
+    else if(tab==="t2")$("tp2-row3").appendChild(playBtn);
+    else $("tp3-row1").appendChild(playBtn);
+    syncSticky();
+    save();
+  }
+
+  function sched(){
+    const look=0.1;
+    while(nextT<ac.currentTime+look){
+      if(st.tab==="t1"){
+        if(a1Sub===0&&p1Note){
+          a1Note=p1Note;p1Note=null;
+          const nd=NOTE_DEFS[a1Note];
+          if(a1Beat>=nd.beats)a1Beat=0;
+          q.push([nextT,"t1-rebuild",a1Note]);
+        }
+        const def=NOTE_DEFS[a1Note];
+        const idx=a1Beat*def.spb+a1Sub;
+        if(st.t1.met&&a1Sub===0)SH.click(ac,nextT,a1Beat===0?1:0,1);
+        if(def.onsets.includes(idx))SH.drum(ac,nextT,"snare",0.6);
+        else if(def.subOnsets&&def.subOnsets.includes(idx))SH.drum(ac,nextT,"snare",0.4);
+        q.push([nextT,"t1",idx]);
+        nextT+=(60/st.t1.bpm)/def.spb;
+        a1Sub++;
+        if(a1Sub>=def.spb){a1Sub=0;a1Beat=(a1Beat+1)%def.beats}
+      }else if(st.tab==="t2"){
+        if(a2Slot===0&&p2Change){
+          a2Meter=st.t2.meter;a2Feel=curFeelFor(a2Meter);p2Change=false;
+          q.push([nextT,"t2-rebuild",a2Meter,a2Feel]);
+        }
+        const spec=getMeterSpec(a2Meter,a2Feel,st.t2.subdiv);
+        const ck=spec.clickAt(a2Slot);
+        if(ck===1)SH.click(ac,nextT,1,1);
+        else if(ck===0)SH.click(ac,nextT,0,1);
+        else if(ck!=null)SH.click(ac,nextT,0,ck);
+        if(st.t2.kit){
+          const g=spec.groove(a2Slot);
+          if(g){
+            if(g.hat)SH.drum(ac,nextT,"hat",g.hat);
+            if(g.kick)SH.drum(ac,nextT,"kick",0.9);
+            if(g.snare)SH.drum(ac,nextT,"snare",g.snare);
+          }
+        }
+        const card=Math.floor(a2Slot/spec.spCard),sy=spec.sylIdx(a2Slot);
+        q.push([nextT,"t2",card,sy]);
+        nextT+=spec.slotDur(st.t2.bpm);
+        a2Slot=(a2Slot+1)%spec.slots;
+      }else if(st.sub==="halfdouble"){
+        if(a3Slot===0&&p3Unit){a3Unit=p3Unit;p3Unit=null}
+        const s=a3Slot;
+        SH.drum(ac,nextT,"hat",s%2===0?0.38:0.2);
+        if(s===0||s===4)SH.drum(ac,nextT,"kick",0.45);
+        if(s===2||s===6)SH.drum(ac,nextT,"snare",0.42);
+        let clicked=false;
+        if(a3Unit==="1x"&&s%2===0){SH.click(ac,nextT,s===0?1:0,1);clicked=true}
+        else if(a3Unit==="half13"&&(s===0||s===4)){SH.click(ac,nextT,s===0?1:0,1);clicked=true}
+        else if(a3Unit==="half24"&&(s===2||s===6)){SH.click(ac,nextT,s===2?1:0,1);clicked=true}
+        else if(a3Unit==="2x"){SH.click(ac,nextT,s===0?1:0,s%2===0?1:0.75);clicked=true}
+        if(clicked)q.push([nextT,"t3-hd",a3Unit]);
+        nextT+=30/st.t3.base;
+        a3Slot=(a3Slot+1)%8;
+      }else if(st.sub==="triple"){
+        if((a3Slot===0||a3Slot===3)&&p3TriAb){a3TriAb=p3TriAb;p3TriAb=null}
+        const s=a3Slot;
+        SH.drum(ac,nextT,"hat",(s===0||s===3)?0.38:0.2);
+        if(s===0)SH.drum(ac,nextT,"kick",0.45);
+        if(s===3)SH.drum(ac,nextT,"snare",0.42);
+        if(a3TriAb==="big"){
+          if(s===0)SH.click(ac,nextT,1,1);
+          else if(s===3)SH.click(ac,nextT,0,1);
+        }else{
+          if(s===0)SH.click(ac,nextT,1,1);
+          else if(s===3)SH.click(ac,nextT,0,0.9);
+          else SH.click(ac,nextT,0,0.6);
+        }
+        q.push([nextT,"t3-tri",s]);
+        nextT+=60/st.t3.small;
+        a3Slot=(a3Slot+1)%6;
+      }else{
+        const pr=PRESETS[st.t3.preset];
+        const curG=a3Ab==="a"?pr.gA:pr.gB;
+        if(a3Slot%curG===0&&p3Ab){a3Ab=p3Ab;p3Ab=null}
+        const g=a3Ab==="a"?pr.gA:pr.gB;
+        const isAcc=a3Slot%g===0;
+        SH.drum(ac,nextT,"snare",isAcc?0.92:0.32);
+        if(isAcc)SH.click(ac,nextT,a3Slot===0?1:0,0.65);
+        q.push([nextT,"t3-met",a3Slot]);
+        nextT+=60/(st.t3.a*pr.gA);
+        a3Slot=(a3Slot+1)%pr.cycle;
+      }
+    }
+  }
+
+  let pulseT=0;
+  function clearMarks(){
+    document.querySelectorAll(".tp-slot.cur,.tp-mb.cur,.tp-mb-s .on,.tp-pulse.lit,.tp-tri-blk.cur,.tp-tri-dot.cur,.tp-sq.cur").forEach(e=>e.classList.remove("cur","on","lit"));
+  }
+
+  function loop(){
+    if(!playing||!ac)return;
+    const t=ac.currentTime;
+    while(q.length&&q[0][0]<=t){
+      const ev=q.shift();
+      if(ev[1]==="t1-rebuild"){renderT1Grid(ev[2])}
+      else if(ev[1]==="t1"){
+        $("tp1-grid").querySelectorAll(".tp-slot.cur").forEach(e=>e.classList.remove("cur"));
+        const el=$("tp1-grid").querySelector('[data-s="'+ev[2]+'"]');
+        if(el)el.classList.add("cur");
+      }else if(ev[1]==="t2-rebuild"){renderT2Grid(ev[2],ev[3])}
+      else if(ev[1]==="t2"){
+        $("tp2-grid").querySelectorAll(".tp-mb.cur,.tp-mb-s .on").forEach(e=>e.classList.remove("cur","on"));
+        const mb=$("tp2-grid").querySelector('[data-c="'+ev[2]+'"]');
+        if(mb){mb.classList.add("cur");const sy=mb.querySelector('[data-sy="'+ev[3]+'"]');if(sy)sy.classList.add("on")}
+      }else if(ev[1]==="t3-hd"){
+        $("tp3-units").querySelectorAll(".tp-pulse.lit").forEach(e=>e.classList.remove("lit"));
+        const opt=$("tp3-units").querySelector('[data-unit="'+ev[2]+'"] .tp-pulse');
+        if(opt){opt.classList.add("lit");clearTimeout(pulseT);pulseT=setTimeout(()=>opt.classList.remove("lit"),110)}
+      }else if(ev[1]==="t3-tri"){
+        $("tp3-tri-vis").querySelectorAll(".cur").forEach(e=>e.classList.remove("cur"));
+        const blk=$("tp3-tri-vis").querySelector('[data-tb="'+(ev[2]<3?0:1)+'"]');
+        const dot=$("tp3-tri-vis").querySelector('[data-ts="'+ev[2]+'"]');
+        if(blk)blk.classList.add("cur");
+        if(dot)dot.classList.add("cur");
+      }else if(ev[1]==="t3-met"){
+        $("tp3-hits").querySelectorAll(".tp-sq.cur").forEach(e=>e.classList.remove("cur"));
+        $("tp3-hits").querySelectorAll('[data-hi="'+ev[2]+'"]').forEach(e=>e.classList.add("cur"));
+      }
+    }
+    raf=requestAnimationFrame(loop);
+  }
+
+  function start(){
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    ac.resume();
+    a1Note=st.t1.note;p1Note=null;a1Beat=0;a1Sub=0;
+    a2Meter=st.t2.meter;a2Feel=curFeelFor(a2Meter);p2Change=false;a2Slot=0;
+    a3Unit=st.t3.unit;p3Unit=null;a3TriAb=st.t3.triAb;p3TriAb=null;a3Ab=st.t3.ab;p3Ab=null;a3Slot=0;
+    q=[];nextT=ac.currentTime+0.06;
+    playing=true;syncSticky();
+    timer=setInterval(sched,25);
+    raf=requestAnimationFrame(loop);
+  }
+
+  function stop(){
+    clearInterval(timer);cancelAnimationFrame(raf);clearTimeout(pulseT);
+    q=[];playing=false;p1Note=null;p2Change=false;p3Unit=null;p3TriAb=null;p3Ab=null;
+    clearMarks();syncSticky();
+  }
+
+  $("tp-tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  playBtn.onclick=()=>playing?stop():start();
+  $("sb-play").onclick=()=>playBtn.click();
+  $("sb-bm").onclick=()=>{if(st.tab==="t1")setT1Bpm(st.t1.bpm-1);else if(st.tab==="t2")setT2Bpm(st.t2.bpm-1)};
+  $("sb-bp").onclick=()=>{if(st.tab==="t1")setT1Bpm(st.t1.bpm+1);else if(st.tab==="t2")setT2Bpm(st.t2.bpm+1)};
+
+  function setT1Bpm(v){st.t1.bpm=cl(v,40,160,70);syncT1UI();save()}
+  $("tp1-bm").onclick=()=>setT1Bpm(st.t1.bpm-1);
+  $("tp1-bp").onclick=()=>setT1Bpm(st.t1.bpm+1);
+  $("tp1-bpm").onchange=e=>setT1Bpm(e.target.value);
+  $("tp1-brng").oninput=e=>setT1Bpm(e.target.value);
+  SH.bindTapTempo($("tp1-tap"),setT1Bpm,40,160);
+  $("tp1-met").onchange=e=>{st.t1.met=e.target.checked;save()};
+  $("tp1-notes").querySelectorAll(".tp-chip").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.note;if(!NOTE_DEFS[id])return;
+    st.t1.note=id;
+    $("tp1-notes").querySelectorAll(".tp-chip").forEach(x=>x.setAttribute("aria-checked",x.dataset.note===id?"true":"false"));
+    if(playing)p1Note=id;
+    else{a1Note=id;renderT1Grid(id)}
+    save();
+  });
+
+  function setT2Bpm(v){st.t2.bpm=cl(v,40,180,70);syncT2UI();save()}
+  $("tp2-bm").onclick=()=>setT2Bpm(st.t2.bpm-1);
+  $("tp2-bp").onclick=()=>setT2Bpm(st.t2.bpm+1);
+  $("tp2-bpm").onchange=e=>setT2Bpm(e.target.value);
+  $("tp2-brng").oninput=e=>setT2Bpm(e.target.value);
+  SH.bindTapTempo($("tp2-tap"),setT2Bpm,40,180);
+  $("tp2-sub").onchange=e=>{st.t2.subdiv=e.target.checked;renderT2Grid(a2Meter,a2Feel);save()};
+  $("tp2-kit").onchange=e=>{st.t2.kit=e.target.checked;save()};
+  $("tp2-meters").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    st.t2.meter=b.dataset.meter;
+    if(playing)p2Change=true;
+    syncT2UI();save();
+  });
+  $("tp2-feel").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(st.t2.meter==="2/2")st.t2.feel22=b.dataset.feel;
+    else if(st.t2.meter==="6/8")st.t2.feel68=b.dataset.feel;
+    if(playing)p2Change=true;
+    syncT2UI();save();
+  });
+
+  $("tp3-sub").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(playing)stop();
+    st.sub=b.dataset.sub;syncT3UI();save();
+  });
+  function setT3Base(v){st.t3.base=cl(v,40,200,120);syncT3UI();save()}
+  $("tp3-basem").onclick=()=>setT3Base(st.t3.base-1);
+  $("tp3-basep").onclick=()=>setT3Base(st.t3.base+1);
+  $("tp3-base").onchange=e=>setT3Base(e.target.value);
+  $("tp3-units").querySelectorAll(".tp-opt").forEach(b=>b.onclick=()=>{
+    st.t3.unit=b.dataset.unit;
+    if(playing)p3Unit=st.t3.unit;
+    syncT3UI();save();
+  });
+  function setT3Big(v){
+    const big=cl(v,20,100,60);
+    st.t3.big=big;st.t3.small=Math.max(60,Math.min(300,big*3));
+    syncT3UI();save();
+  }
+  function setT3Small(v){
+    const sm=cl(v,60,300,180);
+    const big=Math.max(20,Math.min(100,Math.round(sm/3)));
+    st.t3.big=big;st.t3.small=Math.max(60,Math.min(300,sm));
+    syncT3UI();save();
+  }
+  $("tp3-bigm").onclick=()=>setT3Big(st.t3.big-1);
+  $("tp3-bigp").onclick=()=>setT3Big(st.t3.big+1);
+  $("tp3-big").onchange=e=>setT3Big(e.target.value);
+  $("tp3-smallm").onclick=()=>setT3Big(st.t3.big-1);
+  $("tp3-smallp").onclick=()=>setT3Big(st.t3.big+1);
+  $("tp3-small").onchange=e=>setT3Small(e.target.value);
+  $("tp3-tri-ab").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    st.t3.triAb=b.dataset.tab3;
+    if(playing)p3TriAb=st.t3.triAb;
+    syncT3UI();save();
+  });
+  function setT3A(v){
+    const pr=PRESETS[st.t3.preset];
+    let a=cl(v,30,240,pr.defA);
+    let b=Math.round(a*pr.gA/pr.gB);
+    if(b<30||b>240){b=Math.max(30,Math.min(240,b));a=Math.max(30,Math.min(240,Math.round(b*pr.gB/pr.gA)))}
+    st.t3.a=a;st.t3.b=b;syncT3UI();save();
+  }
+  function setT3B(v){
+    const pr=PRESETS[st.t3.preset];
+    let b=cl(v,30,240,pr.defB);
+    let a=Math.round(b*pr.gB/pr.gA);
+    if(a<30||a>240){a=Math.max(30,Math.min(240,a));b=Math.max(30,Math.min(240,Math.round(a*pr.gA/pr.gB)))}
+    st.t3.a=a;st.t3.b=b;syncT3UI();save();
+  }
+  $("tp3-presets").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(playing)stop();
+    const idx=cl(b.dataset.preset,0,3,0);
+    st.t3.preset=idx;st.t3.a=PRESETS[idx].defA;st.t3.b=PRESETS[idx].defB;
+    syncT3UI();save();
+  });
+  $("tp3-am").onclick=()=>setT3A(st.t3.a-1);
+  $("tp3-ap").onclick=()=>setT3A(st.t3.a+1);
+  $("tp3-a").onchange=e=>setT3A(e.target.value);
+  $("tp3-bm").onclick=()=>setT3B(st.t3.b-1);
+  $("tp3-bp").onclick=()=>setT3B(st.t3.b+1);
+  $("tp3-b").onchange=e=>setT3B(e.target.value);
+  $("tp3-met-ab").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    st.t3.ab=b.dataset.ab;
+    if(playing)p3Ab=st.t3.ab;
+    syncT3UI();save();
+  });
+
+  SH.bindSpacebar(__on,()=>playing?stop():start());
+  __on("visibilitychange",()=>{if(document.hidden&&playing)stop()});
+  const relWL=SH.bindWakeLock(__on);
+
+  syncT1UI();syncT2UI();syncT3UI();
+  switchTab(st.tab);
+
+  return ()=>{
+    try{stop()}catch(e){}
+    window.removeEventListener("resize",onResize);
+    __off.forEach(([e,f])=>document.removeEventListener(e,f));
+    try{ac&&ac.close()}catch(e){}
+    relWL();
+  };
 }
 };
 </script>
 <script>
 (function(){
 const g=id=>document.getElementById(id);
-const T={cards:"切分音",accent:"輕重音",combo:"切分音＋輕重拍",groove:"節奏律動",rudiments:"基本技巧",log:"練習紀錄"};
+const T={cards:"切分音",accent:"輕重音",combo:"切分音＋輕重拍",groove:"節奏律動",rudiments:"基本技巧",log:"練習紀錄",tempo:"節拍與音符換算"};
 const html={};
 for(const k in T)html[k]=g("t-"+k).innerHTML;
 let curHash=null,off=null;
